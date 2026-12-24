@@ -1,6 +1,9 @@
 export { HomePage } from './HomePage';
+export { LearnPage } from './LearnPage';
 export { ComplaintsPage } from './ComplaintsPage';
+export { ComplaintGuidePage } from './ComplaintGuidePage';
 export { CollectionsPage } from './CollectionsPage';
+export { AboutPage } from './AboutPage';
 export { DesignSystemPage } from './DesignSystemPage';
 export { LoginPage } from './LoginPage';
 export { NotFoundPage } from './NotFoundPage';
