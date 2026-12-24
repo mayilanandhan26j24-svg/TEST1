@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9ede343] - 2026-12-24 15:50:24 IST
+
+- **Progression**: `f39aafb` --> `aa6bad6` --> `9ede343`
+- **Old Commit Hash**: `f39aafb`
+- **New Commit Hash**: `9ede343`
+- **Timestamp (IST)**: `2026-12-24 15:50:24 IST`
+- **Commit Message**: `feat: add structured educational content for apartment complaints`
+
+### Progression Summary
+Added the `EducationalTopic` TypeScript schema (`src/types/education.ts`) and structured JSON dataset (`src/data/complaintEducation.json`) covering all 8 apartment complaint topics: noise complaints, maintenance issues, water leakage, parking disputes, waste management, security concerns, pet complaints, and common-area problems.
+Each topic includes priority, response window, when-to-report triggers, details checklist, effective vs. poor wording examples, escalation path, prevention tips, and tags.
+Created typed loaders and filter helpers (`src/data/complaintEducation.ts` and `src/data/index.ts`), upgraded `ComplaintGuidePage.tsx` (`/complaint-guide`) into an interactive reader, and verified `npm run check` and HTTP 200.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [f39aafb] - 2026-12-24 15:47:05 IST
 
 - **Progression**: `fa379e6` --> `86409fa` --> `f39aafb`
