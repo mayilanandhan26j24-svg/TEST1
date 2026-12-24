@@ -1,0 +1,330 @@
+[
+  {
+    "id": "edu-noise-complaints",
+    "slug": "noise-complaints",
+    "category": "noise",
+    "title": "Noise Complaints & Quiet Hours",
+    "summary": "Address late-night music, renovation drilling, or recurring disturbances respectfully using clear timings and community quiet-hour rules.",
+    "difficulty": "beginner",
+    "readingTimeMinutes": 4,
+    "typicalPriority": "medium",
+    "typicalResponseWindow": "Same evening (urgent) or 24 hours",
+    "whenToReport": [
+      "Renovation, drilling, or hammering continues outside approved daytime hours.",
+      "Loud music, gatherings, or TV audio persists past community quiet hours (typically 10:00 PM–7:00 AM).",
+      "Mechanical vibration from pumps, generators, or AC units disrupts sleeping hours repeatedly."
+    ],
+    "detailsToInclude": [
+      "Start time, end time, and total duration of the noise.",
+      "Type of noise (drilling, music, furniture dragging, mechanical hum).",
+      "Exact floor, wing, or likely source area (without guessing unit numbers if unsure).",
+      "Dates of previous occurrences if it is a repeat issue."
+    ],
+    "goodExample": {
+      "subject": "Power drilling reported past quiet hours — Block A, 4th Floor West",
+      "message": "On Thursday between 9:40 PM and 10:15 PM, intermittent power drilling came from the 4th floor west wing, past our 9:00 PM work cutoff. Could security or the association desk kindly remind the unit of approved renovation hours?"
+    },
+    "poorExample": {
+      "message": "Someone upstairs is making crazy noise again! Tell them to stop right now.",
+      "whyItFails": "Leaves out the block, floor, exact time, and sound type, and sounds confrontational instead of actionable."
+    },
+    "escalationPath": [
+      "Contact the security desk for a polite real-time reminder if it happens during quiet hours.",
+      "Submit a written log to the facility office if the issue repeats across multiple days.",
+      "Ask the association committee to review formal bylaw reminders for persistent violations."
+    ],
+    "preventionTips": [
+      "Notify neighboring flats 24 hours ahead of planned deliveries or small repairs.",
+      "Use felt pads under chairs and close balcony doors during evening gatherings.",
+      "Schedule noisy contractor work strictly inside permitted association windows."
+    ],
+    "tags": ["noise", "quiet-hours", "renovation", "neighbors"]
+  },
+  {
+    "id": "edu-maintenance-issues",
+    "slug": "maintenance-issues",
+    "category": "maintenance",
+    "title": "General Maintenance Issues",
+    "summary": "Write complete requests for electrical fixtures, doors, hinges, elevators, and wear-and-tear repairs so technicians arrive prepared.",
+    "difficulty": "beginner",
+    "readingTimeMinutes": 5,
+    "typicalPriority": "medium",
+    "typicalResponseWindow": "24–48 hours",
+    "whenToReport": [
+      "Lobby doors, closers, or fire-exit latches fail to shut securely.",
+      "Corridor lights flicker, stay dim, or motion sensors fail to activate.",
+      "Shared equipment like lifts, intercoms, or water dispensers behave inconsistently."
+    ],
+    "detailsToInclude": [
+      "Specific building landmark, floor, tower, or asset label (e.g., Lift #2).",
+      "Clear description of what fails and whether it happens always or intermittently.",
+      "Approximate date you first noticed the fault.",
+      "Any immediate safety risk such as sharp edges, exposed wires, or trip hazards."
+    ],
+    "goodExample": {
+      "subject": "Lift #2 door sensor delay on Floor 5 — Tower C",
+      "message": "Tower C Passenger Lift #2 pauses for ~10 seconds before closing on Floor 5 and emits a repeated warning beep. First observed Tuesday at 8:30 AM. Doors currently open and close safely once clear; requesting vendor inspection."
+    },
+    "poorExample": {
+      "message": "The lift is acting weird again. Please fix it soon.",
+      "whyItFails": "Does not identify which tower, lift number, floor, or symptom, slowing down diagnosis by the vendor."
+    },
+    "escalationPath": [
+      "Log the ticket with asset label and symptom in the maintenance desk or portal.",
+      "Follow up with the facility supervisor if no scheduled visit is shared within 48 hours.",
+      "Escalate safety-affecting delays directly to the association secretary."
+    ],
+    "preventionTips": [
+      "Avoid holding elevator doors manually for extended moves—book the service lift.",
+      "Report small loose hinges or flickering bulbs early before full failure.",
+      "Reference prior ticket IDs when a recurring repair reopens."
+    ],
+    "tags": ["maintenance", "lifts", "lighting", "repairs", "electrical"]
+  },
+  {
+    "id": "edu-water-leakage",
+    "slug": "water-leakage",
+    "category": "water_leakage",
+    "title": "Water Leakage & Seepage",
+    "summary": "Document dripping pipes, sink leaks, and ceiling seepage early to protect walls, electrical lines, and neighboring flats.",
+    "difficulty": "intermediate",
+    "readingTimeMinutes": 6,
+    "typicalPriority": "high",
+    "typicalResponseWindow": "2–6 hours (active leak) / 24 hours (seepage)",
+    "whenToReport": [
+      "Active dripping from a pipe joint, overhead riser, or angle valve.",
+      "Damp patches, bubbling paint, or staining spreading on ceilings or shared walls.",
+      "Water pooling near electrical panels, switches, or basement ceiling conduits."
+    ],
+    "detailsToInclude": [
+      "Whether water is actively flowing, steadily dripping, or dry/stained.",
+      "Exact room and wall/ceiling area affected (plus unit above if known).",
+      "Approximate size of dampness and whether it worsens after peak shower times.",
+      "Immediate steps already taken (e.g., shut-off valve closed, bucket placed)."
+    ],
+    "goodExample": {
+      "subject": "Spreading ceiling damp patch — Block B, Unit 302 master bath",
+      "message": "A damp patch roughly 25 cm wide appeared on the master bathroom ceiling directly beneath Unit 402's shower area, with slight paint peeling since Monday. No active dripping onto light fixtures yet. Requesting a joint plumbing check for Units 302 and 402."
+    },
+    "poorExample": {
+      "message": "402 is leaking water into my flat! Send someone immediately.",
+      "whyItFails": "Assumes blame before inspection and omits severity, room, safety risk near wiring, and timing."
+    },
+    "escalationPath": [
+      "Close local shut-off valves if safe and alert emergency maintenance for active leaks.",
+      "Coordinate a joint inspection between adjacent units and the building plumber.",
+      "Request a written repair report and waterproofing timeline from the committee if structural."
+    ],
+    "preventionTips": [
+      "Inspect under-sink joints and flexible hoses every few months for minor wetness.",
+      "Keep balcony floor drains clear of leaves and soil before monsoon rains.",
+      "Re-grout cracked bathroom tile joints early to prevent hidden slab seepage."
+    ],
+    "tags": ["water", "leakage", "plumbing", "seepage", "urgent"]
+  },
+  {
+    "id": "edu-parking-disputes",
+    "slug": "parking-disputes",
+    "category": "parking",
+    "title": "Parking Disputes & Visitor Bays",
+    "summary": "Resolve blocked reserved slots, double parking, and visitor overflow smoothly while keeping resident privacy intact.",
+    "difficulty": "beginner",
+    "readingTimeMinutes": 4,
+    "typicalPriority": "medium",
+    "typicalResponseWindow": "15–45 minutes (blocked bay) / 48 hours (policy)",
+    "whenToReport": [
+      "An unauthorized vehicle occupies your assigned reserved slot.",
+      "A car or two-wheeler blocks a driveway, ramp, or fire-lane exit.",
+      "Repeat misuse of marked visitor or EV charging bays occurs."
+    ],
+    "detailsToInclude": [
+      "Assigned bay number, basement/stilt level, and nearby pillar code.",
+      "Neutral vehicle identifiers (type, color, resident sticker present/absent).",
+      "Observation start time and whether an exit path is blocked.",
+      "Whether security has already checked the entry register."
+    ],
+    "goodExample": {
+      "subject": "Vehicle parked in reserved bay A-12 — Basement 1",
+      "message": "A silver hatchback without a resident sticker has been parked in my assigned bay A-12 (Basement 1, near Pillar 4) since 6:30 PM. Could security please check the visitor log and arrange for it to move to a visitor bay?"
+    },
+    "poorExample": {
+      "message": "Idiot parked in my spot again! Fine them or clamp the car right now.",
+      "whyItFails": "Hostile tone escalates neighbor conflict and lacks bay number, level, start time, and vehicle description."
+    },
+    "escalationPath": [
+      "Call the gate/security desk first to trace the vehicle via sticker or visitor log.",
+      "Request a temporary alternate slot from security if the owner is unreachable.",
+      "File a written note with the association office for repeat offenders."
+    ],
+    "preventionTips": [
+      "Keep resident parking stickers visible and vehicle info updated with management.",
+      "Register overnight guests in advance using the designated visitor pass.",
+      "Ask the association to repaint faded bay numbers and fire-lane signs."
+    ],
+    "tags": ["parking", "visitor-bay", "basement", "security"]
+  },
+  {
+    "id": "edu-waste-management",
+    "slug": "waste-management",
+    "category": "waste_management",
+    "title": "Waste Management & Hygiene",
+    "summary": "Report missed garbage pickups, unsegregated bins, and chute odors clearly so housekeeping teams can respond swiftly.",
+    "difficulty": "beginner",
+    "readingTimeMinutes": 3,
+    "typicalPriority": "medium",
+    "typicalResponseWindow": "Same day (4–12 hours)",
+    "whenToReport": [
+      "Scheduled daily wet- or dry-waste collection was skipped.",
+      "Shared bins overflow, lack lids, or emit persistent foul odor.",
+      "Construction debris or bulk cartons block garbage rooms or service corridors."
+    ],
+    "detailsToInclude": [
+      "Exact collection point, floor chute, block, or gate landmark.",
+      "Waste category involved (wet/organic, dry/recycling, e-waste, bulk debris).",
+      "Scheduled pickup window that was missed.",
+      "Any pest attraction, spillage, or wet-floor hazard."
+    ],
+    "goodExample": {
+      "subject": "Missed dry-waste pickup — Block D rear station",
+      "message": "The blue dry-waste bins at Block D's rear collection station were not emptied during this morning's 8:00 AM round and are now overflowing onto the walkway. Requesting a pickup and quick sweep before evening."
+    },
+    "poorExample": {
+      "message": "The whole building smells terrible, nobody cleans anything here.",
+      "whyItFails": "Too broad to locate the exact bin or floor, and discourages housekeeping staff instead of directing action."
+    },
+    "escalationPath": [
+      "Alert the housekeeping supervisor with the station name and waste type.",
+      "Log a formal hygiene ticket if skipped collections repeat on consecutive days.",
+      "Propose reminder signage or bin-capacity review at the next association meeting."
+    ],
+    "preventionTips": [
+      "Separate wet, dry, and sanitary waste tightly before placing bins out.",
+      "Flatten cardboard boxes and schedule bulk disposal with facility staff.",
+      "Keep bin lids latched to deter stray animals and reduce odors."
+    ],
+    "tags": ["waste", "garbage", "hygiene", "cleanliness", "recycling"]
+  },
+  {
+    "id": "edu-security-concerns",
+    "slug": "security-concerns",
+    "category": "security",
+    "title": "Security Concerns & Gate Access",
+    "summary": "Communicate RFID reader outages, unverified entry concerns, and lighting blind spots responsibly without sharing private data.",
+    "difficulty": "intermediate",
+    "readingTimeMinutes": 5,
+    "typicalPriority": "high",
+    "typicalResponseWindow": "Immediate (active risk) / 4–12 hours (hardware)",
+    "whenToReport": [
+      "Access-control readers, boom barriers, or intercoms stop verifying entries.",
+      "Unattended strangers tailgating or loitering near restricted zones raise concern.",
+      "Outdoor perimeter lights or CCTV coverage leave obvious dark blind spots."
+    ],
+    "detailsToInclude": [
+      "Exact gate, entry door, stairwell, or basement pillar.",
+      "Whether the fault affects one resident card/unit or all residents.",
+      "Date, time, and neutral factual observations (never speculate or post private info).",
+      "Immediate operational impact (e.g., door staying unlocked or refusing exit)."
+    ],
+    "goodExample": {
+      "subject": "Basement pedestrian RFID reader offline — Pillar B4",
+      "message": "Starting around 7:45 AM today, the RFID reader on the Basement 1 pedestrian door near Pillar B4 flashes red for multiple valid resident tags. Currently residents are detouring via the lobby ramp. Requesting technician check and temporary guard monitoring."
+    },
+    "poorExample": {
+      "message": "Security is useless—anyone can walk into our basement!",
+      "whyItFails": "Provides no location, timestamp, or specific access failure, making immediate corrective action impossible."
+    },
+    "escalationPath": [
+      "Notify the main gate supervisor immediately for active safety concerns.",
+      "Submit a documented ticket to the estate manager for hardware or blind-spot reviews.",
+      "Request committee oversight on vendor SLA response or night-patrol logs if unresolved."
+    ],
+    "preventionTips": [
+      "Wait for auto-closing gates to latch and never prop fire/security doors open.",
+      "Verify delivery and visitor OTPs promptly rather than bypassing intercom checks.",
+      "Avoid sharing building gate codes or resident details in public forums."
+    ],
+    "tags": ["security", "rfid", "gate", "cctv", "safety"]
+  },
+  {
+    "id": "edu-pet-complaints",
+    "slug": "pet-complaints",
+    "category": "pets",
+    "title": "Pet Complaints & Shared-Space Etiquette",
+    "summary": "Balance pet ownership and resident comfort by documenting leash safety, waste cleanup, or barking concerns neutrally.",
+    "difficulty": "intermediate",
+    "readingTimeMinutes": 5,
+    "typicalPriority": "low",
+    "typicalResponseWindow": "24–72 hours",
+    "whenToReport": [
+      "Pet waste is repeatedly left uncleaned in lifts, lawns, or walkways.",
+      "Unleashed pets cause startle or safety risks near play areas or entries.",
+      "Continuous barking lasts long periods unattended during quiet hours."
+    ],
+    "detailsToInclude": [
+      "Date, time, and exact shared area (garden path, lift #1, floor corridor).",
+      "Specific behavior observed (waste left behind, off-leash chase, sustained barking).",
+      "Frequency—isolated incident or repeated pattern over several days.",
+      "Constructive suggestion (e.g., waste-bag dispenser, polite reminder notice)."
+    ],
+    "goodExample": {
+      "subject": "Pet waste cleanup reminder — East garden walking path",
+      "message": "Over the past three mornings around 7:30 AM, pet waste was left uncleaned along the East garden walkway near the children's bench. Could the association post a friendly cleanup reminder and check whether the nearby bag dispenser needs refilling?"
+    },
+    "poorExample": {
+      "message": "Dogs shouldn't even be allowed in this building! Ban pets immediately.",
+      "whyItFails": "Targets owners broadly instead of addressing a specific fixable behavior under community guidelines."
+    },
+    "escalationPath": [
+      "Request a friendly, general reminder notice through the association desk first.",
+      "Log dates and locations if a specific recurring safety issue continues.",
+      "Involve the committee to mediate calmly between residents using written bylaws."
+    ],
+    "preventionTips": [
+      "Keep pets leashed in corridors, lifts, and shared parking decks.",
+      "Carry waste bags on every walk and verify designated pet-relief zones.",
+      "Share gentle feedback early—most owners appreciate respectful heads-ups."
+    ],
+    "tags": ["pets", "dogs", "etiquette", "cleanliness", "bylaws"]
+  },
+  {
+    "id": "edu-common-area-problems",
+    "slug": "common-area-problems",
+    "category": "common_area",
+    "title": "Common-Area Problems & Amenities",
+    "summary": "Keep lobbies, gyms, clubhouses, gardens, and stairwells safe and welcoming by logging wear, hazards, and amenity misuse clearly.",
+    "difficulty": "beginner",
+    "readingTimeMinutes": 4,
+    "typicalPriority": "medium",
+    "typicalResponseWindow": "24–48 hours",
+    "whenToReport": [
+      "Damaged gym machines, cracked tiles, broken benches, or loose handrails.",
+      "Corridors or fire exits blocked by bicycles, shoe racks, or stored boxes.",
+      "Waterlogging, broken sprinklers, or unsafe playground fixtures."
+    ],
+    "detailsToInclude": [
+      "Exact amenity or zone (clubhouse gym, terrace, Block C fire stairwell).",
+      "Description of the hazard or missing/broken item.",
+      "Whether temporary caution signage or cordoning off is recommended.",
+      "Approximate time noticed and whether others have reported it."
+    ],
+    "goodExample": {
+      "subject": "Loose handrail bracket on main lobby ramp — Gate 1",
+      "message": "The lower handrail bracket on the main lobby access ramp beside Gate 1 wobbles noticeably when weight is applied. Observed today at 9:15 AM. Suggest placing a temporary caution notice until maintenance tightens or replaces the anchor."
+    },
+    "poorExample": {
+      "message": "Common areas are falling apart! Maintenance doesn't care.",
+      "whyItFails": "Offers no specific amenity, floor, or hazard description for staff to inspect or prioritize safely."
+    },
+    "escalationPath": [
+      "Report the specific zone and hazard photo/note to the facility helpdesk.",
+      "Follow up if fire exits or accessibility ramps stay blocked or unsafe past 24 hours.",
+      "Raise recurring upkeep gaps during quarterly community walkthroughs."
+    ],
+    "preventionTips": [
+      "Keep stairwells and emergency exit corridors completely clear at all times.",
+      "Wipe down shared gym equipment and report fraying cables right away.",
+      "Book clubhouses/party halls formally and inspect them before leaving."
+    ],
+    "tags": ["common-area", "lobby", "gym", "amenities", "safety"]
+  }
+]

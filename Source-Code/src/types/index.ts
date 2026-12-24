@@ -38,3 +38,10 @@ export type {
   LearningTopic,
   RecentlyViewedEntry,
 } from './learning';
+
+export type {
+  EducationCategory,
+  GoodComplaintExample,
+  PoorComplaintExample,
+  EducationalTopic,
+} from './education';
