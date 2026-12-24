@@ -47,3 +47,8 @@ export type {
   PoorComplaintExample,
   EducationalTopic,
 } from './education';
+
+export type {
+  ScenarioMessage,
+  ComplaintScenario,
+} from './scenario';

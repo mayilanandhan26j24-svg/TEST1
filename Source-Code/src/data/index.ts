@@ -13,3 +13,5 @@ export {
   CATEGORY_LABELS,
   DIFFICULTY_LABELS,
 } from './learningTopics';
+
+export { COMPLAINT_SCENARIOS } from './complaintScenarios';

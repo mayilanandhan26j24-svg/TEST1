@@ -1,0 +1,202 @@
+[
+  {
+    "id": "ex-kitchen-sink-leak",
+    "title": "Slow Kitchen Sink Drain with Minor Under-Sink Drip",
+    "situation": "After washing dinner dishes, a resident notices water pooling slowly in the kitchen sink and a light steady drip forming under the P-trap inside the lower cabinet.",
+    "category": "plumbing",
+    "priority": "medium",
+    "unitContext": "Block B · Unit 204",
+    "recommendedResponse": "Place a small bowl underneath to protect the cabinet base, clear stored cleaning bottles for quick access, and submit a routine plumbing ticket stating whether the drip is constant or only occurs while water runs.",
+    "sampleMessage": {
+      "subject": "Slow drain & minor under-sink drip — Block B, Unit 204 kitchen",
+      "body": "Hello Maintenance Team,\n\nSince yesterday evening, the kitchen sink in Block B, Unit 204 drains slowly and drips lightly from the P-trap joint when water runs. I have cleared the cabinet and placed a bowl underneath. The shut-off valve itself is dry.\n\nPlease schedule a plumber visit during daytime hours (10:00 AM–5:00 PM). Thank you."
+    },
+    "expectedResolution": "Building plumber clears the partial P-trap blockage and tightens or replaces the worn washer within 24–48 hours; cabinet stays dry after test run.",
+    "lessonsLearned": [
+      "Naming the exact fixture (kitchen sink vs. bath basin) helps the plumber carry the right spares.",
+      "Clearing under-sink storage before arrival speeds up repairs into a single visit.",
+      "Distinguishing active flow from light dripping sets an accurate priority."
+    ],
+    "tags": ["kitchen", "drain", "p-trap", "drip"]
+  },
+  {
+    "id": "ex-ceiling-seepage",
+    "title": "Spreading Damp Patch on Master Bathroom Ceiling",
+    "situation": "A resident on the 3rd floor spots a damp brown-edged patch roughly 25 cm wide on the bathroom ceiling directly below the 4th-floor shower zone, with paint starting to bubble.",
+    "category": "plumbing",
+    "priority": "high",
+    "unitContext": "Block B · Unit 302 (below 402)",
+    "recommendedResponse": "Take a dated wide photo showing distance from ceiling lights, switch off nearby lighting if moisture expands, and ask facility management to arrange a calm joint inspection between both units.",
+    "sampleMessage": {
+      "subject": "Ceiling seepage inspection requested — Block B, Unit 302 master bath",
+      "body": "Hello Facility Manager,\n\nA damp patch (~25 cm wide) appeared on the master bathroom ceiling of Unit 302 beneath Unit 402's shower area, with slight paint bubbling since Monday. No water has reached the light fixture yet.\n\nCould the plumbing team schedule a joint check with Unit 402 to locate the source? Dated photos are available. Thank you."
+    },
+    "expectedResolution": "Plumber checks grout/trap seals in Unit 402 within 24 hours; sealing or minor pipe repair stops further seepage, and drying time is scheduled before repainting.",
+    "lessonsLearned": [
+      "Requesting a joint check avoids blaming neighbors before technical verification.",
+      "Reporting ceiling size and proximity to light fixtures clarifies safety urgency.",
+      "Never repaint over wet plaster until the leak source is verified dry."
+    ],
+    "tags": ["seepage", "ceiling", "bathroom", "inter-floor"]
+  },
+  {
+    "id": "ex-dark-stairwell",
+    "title": "Dark 3rd-Floor Stairwell & Corridor After Dusk",
+    "situation": "Two ceiling LED fixtures outside Units 305–307 near Stairwell B stop turning on in the evening, leaving the landing dim for elderly residents and returning commuters.",
+    "category": "electrical",
+    "priority": "high",
+    "unitContext": "Tower A · 3rd Floor East Wing",
+    "recommendedResponse": "Report exact floor, wing, nearest unit numbers, and stairwell landmark. Confirm whether adjacent corridor lights work so the electrician knows if it is a fixture failure or a tripped circuit.",
+    "sampleMessage": {
+      "subject": "Stairwell & corridor lights out — Tower A, 3rd Floor East Wing",
+      "body": "Hello Electrical Team,\n\nTwo ceiling lights outside Units 305–307 near Stairwell B have been completely off since Tuesday evening. Other lights along the same floor work normally.\n\nBecause the stairwell landing is dark after 6:30 PM, could an electrician inspect and replace the fixtures soon? Thank you."
+    },
+    "expectedResolution": "Electrician tests the fixtures and replaces faulty LED drivers/panels the same day or next morning, restoring safe evening visibility.",
+    "lessonsLearned": [
+      "Landmark details eliminate back-and-forth calls asking which wing is dark.",
+      "Confirming neighboring lights work narrows down breaker vs. bulb faults immediately.",
+      "Highlighting real fall risks prioritizes shared safety areas appropriately."
+    ],
+    "tags": ["lighting", "stairwell", "safety", "led"]
+  },
+  {
+    "id": "ex-elevator-door-sensor",
+    "title": "Passenger Lift Door Pausing & Beeping on Floor 5",
+    "situation": "Every morning during school commute, Tower C Passenger Lift #2 pauses for ~10 seconds with doors open on Floor 5 and emits a high warning beep even when nobody blocks the doorway.",
+    "category": "maintenance",
+    "priority": "medium",
+    "unitContext": "Tower C · Passenger Lift #2",
+    "recommendedResponse": "Record the tower name, exact cabin number posted inside, affected floor, and symptom duration. Log it with maintenance instead of forcing the doors shut manually.",
+    "sampleMessage": {
+      "subject": "Door sensor pause — Tower C Passenger Lift #2, Floor 5",
+      "body": "Hello Facility Team,\n\nTower C Passenger Lift #2 pauses for roughly 10 seconds before closing on Floor 5 and emits repeated beeping even when the doorway is clear. First observed Tuesday at 8:30 AM. Other floors operate normally.\n\nCould the elevator technician clean and align the Floor 5 door sensor? Thank you."
+    },
+    "expectedResolution": "AMC elevator technician cleans dust from the optical door strip and recalibrates alignment within 24–48 hours; lift closes cleanly on schedule.",
+    "lessonsLearned": [
+      "Sharing the exact lift label lets vendors replicate intermittent issues faster.",
+      "Noting that other floors work normally focuses diagnosis on Floor 5's landing sensor.",
+      "Forcing lift doors manually worsens sensor misalignment."
+    ],
+    "tags": ["elevator", "lift", "sensor", "commute"]
+  },
+  {
+    "id": "ex-offline-rfid-reader",
+    "title": "Basement Pedestrian RFID Reader Flashing Red",
+    "situation": "At 7:45 AM, residents walking from Basement 1 toward the lobby find the pedestrian door reader near Pillar B4 flashing red for valid access tags, forcing a detour via the vehicle ramp.",
+    "category": "security",
+    "priority": "high",
+    "unitContext": "Basement 1 · Pillar B4 Door",
+    "recommendedResponse": "Confirm with a second resident tag to verify it is a reader outage (not a single card issue), avoid propping the security door open, and notify both the main gate supervisor and estate manager.",
+    "sampleMessage": {
+      "subject": "RFID reader offline — B1 pedestrian door near Pillar B4",
+      "body": "Hello Security & Estate Team,\n\nSince 7:45 AM today, the RFID reader at the Basement 1 pedestrian door near Pillar B4 flashes red for valid resident tags (tested with two separate cards). Residents are currently using the lobby ramp.\n\nCould you arrange vendor diagnostics and temporary guard monitoring? Thank you."
+    },
+    "expectedResolution": "Access-control technician resets the power controller or replaces the reader connector within 4–12 hours while security ensures safe temporary entry.",
+    "lessonsLearned": [
+      "Testing with a second card immediately proves it is hardware, not one expired tag.",
+      "Never prop security or fire doors open as a temporary workaround.",
+      "Pillar codes pinpoint basement doors in seconds."
+    ],
+    "tags": ["rfid", "security", "basement", "access-control"]
+  },
+  {
+    "id": "ex-missed-waste-pickup",
+    "title": "Missed Morning Dry-Waste Collection at Rear Station",
+    "situation": "By 11:00 AM, Block D's blue dry-waste recycling bins have not been emptied during the scheduled 8:00 AM collection round and cardboard cartons are spilling onto the side walkway.",
+    "category": "cleanliness",
+    "priority": "medium",
+    "unitContext": "Block D · Rear Collection Station",
+    "recommendedResponse": "Check that the regular pickup window has already passed, name the exact bin station and waste category (dry/recycling), and send a polite request to the housekeeping supervisor.",
+    "sampleMessage": {
+      "subject": "Missed dry-waste pickup — Block D rear station",
+      "body": "Hello Housekeeping Team,\n\nThe blue dry-waste bins at Block D's rear collection point were not emptied during this morning's 8:00 AM round and are now overflowing onto the walkway. Wet-waste bins were cleared normally.\n\nCould a team clear the recycling bins and sweep the path before evening? Thank you."
+    },
+    "expectedResolution": "Housekeeping dispatches an afternoon collection run and sweeps the walkway within 4–8 hours, keeping walkways clear and odor-free.",
+    "lessonsLearned": [
+      "Differentiating wet vs. dry bins assigns the right crew immediately.",
+      "Polite, specific notes get faster cooperation from frontline staff.",
+      "Flattening boxes keeps bins from overflowing early."
+    ],
+    "tags": ["waste", "recycling", "housekeeping", "hygiene"]
+  },
+  {
+    "id": "ex-late-night-drilling",
+    "title": "Renovation Drilling Continuing Past Approved Cutoff",
+    "situation": "On a weekday evening, power drilling echoes through the 4th floor west wing from 9:40 PM to 10:15 PM—well past the association's 9:00 PM renovation cutoff—disrupting sleeping children and remote calls.",
+    "category": "noise",
+    "priority": "medium",
+    "unitContext": "Block A · 4th Floor West Wing",
+    "recommendedResponse": "Avoid confronting neighbors late at night. Log the exact time window and noise type, contact security for a polite real-time check, and submit a brief written note to the association desk.",
+    "sampleMessage": {
+      "subject": "Renovation drilling past quiet hours — Block A, 4th Floor West",
+      "body": "Hello Association Office,\n\nOn Thursday between 9:40 PM and 10:15 PM, intermittent power drilling was heard from the 4th floor west wing, past our 9:00 PM approved renovation cutoff.\n\nCould the desk kindly share a polite reminder regarding community work hours? Thank you for helping keep evenings restful."
+    },
+    "expectedResolution": "Security verifies the work and requests immediate shutdown that evening; association sends a calm written reminder of approved renovation hours the next morning.",
+    "lessonsLearned": [
+      "Referencing the written quiet-hour rule keeps the complaint objective.",
+      "Recording start/end times avoids exaggeration and creates a clean log.",
+      "Routing late-night checks through security prevents personal friction."
+    ],
+    "tags": ["noise", "drilling", "quiet-hours", "renovation"]
+  },
+  {
+    "id": "ex-reserved-parking-blocked",
+    "title": "Visitor Vehicle Occupying Reserved Bay A-12",
+    "situation": "Returning from work at 6:30 PM, a resident finds an unfamiliar silver hatchback without a community sticker parked in their assigned Basement 1 slot near Pillar 4.",
+    "category": "parking",
+    "priority": "medium",
+    "unitContext": "Basement 1 · Bay A-12 (Pillar 4)",
+    "recommendedResponse": "Double-check your bay label, contact the main gate desk with neutral descriptors (color, type, sticker status, start time), and let security trace the visitor register calmly.",
+    "sampleMessage": {
+      "subject": "Unauthorized vehicle in reserved bay A-12 — Basement 1",
+      "body": "Hello Security Team,\n\nA silver hatchback without a resident parking sticker has been parked in my assigned bay A-12 (Basement 1, near Pillar 4) since 6:30 PM.\n\nCould you check the visitor entry register and ask the owner to move it to a designated visitor bay? Thank you."
+    },
+    "expectedResolution": "Security locates the visitor's host unit via entry register and arranges relocation within 20–40 minutes; bay A-12 is cleared without confrontation.",
+    "lessonsLearned": [
+      "Neutral vehicle details resolve faster than angry messages on group chats.",
+      "Providing the pillar code helps guards find the exact car immediately.",
+      "Keep private license plates and phone numbers off public channels."
+    ],
+    "tags": ["parking", "reserved-bay", "visitor", "basement"]
+  },
+  {
+    "id": "ex-loose-handrail-ramp",
+    "title": "Loose Handrail Bracket on Main Lobby Ramp",
+    "situation": "During morning walk hours, a resident notices the lower anchor bracket of the steel handrail on Gate 1's main lobby ramp wobbles noticeably whenever weight is pressed on it.",
+    "category": "maintenance",
+    "priority": "urgent",
+    "unitContext": "Main Lobby · Gate 1 Ramp",
+    "recommendedResponse": "Lead with the immediate fall hazard in your first sentence, alert lobby security right away for a temporary caution cone, and attach a clear landmark photo to a priority ticket.",
+    "sampleMessage": {
+      "subject": "Urgent safety hazard: Loose handrail on Gate 1 lobby ramp",
+      "body": "Hello Maintenance Team,\n\nThe lower handrail bracket on the main lobby access ramp beside Gate 1 wobbles noticeably under hand weight (observed today at 9:15 AM). Seniors and visitors rely on this railing daily.\n\nCould staff place a caution notice immediately and schedule anchoring repair today? Thank you."
+    },
+    "expectedResolution": "Security marks the ramp with a caution cone within 15 minutes; maintenance tightens or replaces the masonry anchor the same day.",
+    "lessonsLearned": [
+      "Highlighting immediate safety risk at the top guarantees rapid triage.",
+      "Proposing a temporary cone prevents accidents while waiting for tools.",
+      "Reporting early wobble avoids costly full-rail detachment later."
+    ],
+    "tags": ["safety", "handrail", "ramp", "lobby", "urgent"]
+  },
+  {
+    "id": "ex-stack-water-pressure",
+    "title": "Recurring Morning Low Water Pressure Across Stack 3",
+    "situation": "Four apartments vertically aligned in Stack 3 (Units 203, 303, 403, and 503) all lose strong shower pressure between 7:00 AM and 8:30 AM for a full week, even after individual tickets were closed.",
+    "category": "other",
+    "priority": "high",
+    "unitContext": "Stack 3 · Units 203–503",
+    "recommendedResponse": "With each neighbor's consent, combine all timestamps and prior ticket IDs into one concise escalation note so the committee investigates the shared booster pump instead of closing isolated tickets.",
+    "sampleMessage": {
+      "subject": "Consolidated escalation: Morning low water pressure — Stack 3 (203–503)",
+      "body": "Hello Committee & Estate Manager,\n\nFor the past seven days, four units along Stack 3 (203, 303, 403, 503) experienced low water pressure between 7:00 AM and 8:30 AM. Prior individual tickets (#412, #419, #427) were closed after brief resets.\n\nWith residents' consent, I have compiled the pattern here and kindly request a booster-pump and stack-valve inspection with an update by next Friday. Thank you."
+    },
+    "expectedResolution": "Facility engineer inspects the Stack 3 pressure-reducing valve and pump switch within 3–5 days; vendor recalibrates pressure settings permanently.",
+    "lessonsLearned": [
+      "Consolidating duplicate complaints exposes systemic building-wide root causes.",
+      "Citing prior ticket IDs prevents repeated temporary resets.",
+      "Proposing a concrete update date keeps follow-ups calm and accountable."
+    ],
+    "tags": ["escalation", "multi-unit", "water-pressure", "committee"]
+  }
+]
