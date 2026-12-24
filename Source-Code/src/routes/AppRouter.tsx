@@ -4,6 +4,7 @@ import { AuthLayout, MainLayout } from '@/layouts';
 import {
   CollectionsPage,
   ComplaintsPage,
+  DesignSystemPage,
   HomePage,
   LoginPage,
   NotFoundPage,
@@ -21,6 +22,7 @@ export function AppRouter() {
           <Route path={ROUTES.home} element={<HomePage />} />
           <Route path={ROUTES.complaints} element={<ComplaintsPage />} />
           <Route path={ROUTES.collections} element={<CollectionsPage />} />
+          <Route path={ROUTES.designSystem} element={<DesignSystemPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
 

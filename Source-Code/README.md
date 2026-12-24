@@ -46,6 +46,7 @@ src/
 
 ## Extension Points
 
+- **Design System:** Preview the live apartment/community theme (colors, typography, buttons, forms, badges, alerts, cards, modals) at `/design-system` (`src/pages/DesignSystemPage.tsx`).
 - **Authentication:** Connect an `AuthContext` to `authService`, pass `isAuthenticated`/`userRole` into `ProtectedRoute`, and flip `VITE_ENABLE_MOCK_API=false`.
 - **Saved Collections:** `collectionService` persists locally via `localStorage` in mock mode and switches directly to `/collections` API endpoints when enabled.
 - **Complaint Examples:** Populate or connect `complaintService.list()` to display, filter, and bookmark `ComplaintExample` items inside `ComplaintsPage`.
