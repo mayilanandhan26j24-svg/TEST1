@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b799c3a] - 2026-12-24 15:34:39 IST
+
+- **Progression**: `49b14dc` --> `787643e` --> `b799c3a`
+- **Old Commit Hash**: `49b14dc`
+- **New Commit Hash**: `b799c3a`
+- **Timestamp (IST)**: `2026-12-24 15:34:39 IST`
+- **Commit Message**: `feat: create scalable Fixora core architecture`
+
+### Progression Summary
+Added Tailwind v4 `@theme` design tokens, centralized route/constants config, and typed utilities (`cn`, formatters, safe `localStorage` wrapper).
+Created TypeScript domain models (`common`, `auth`, `complaint`, `collection`) and swappable service adapters (`apiClient`, `authService`, `complaintService`, `collectionService`).
+Built reusable UI primitives (`Button`, `Card`, `Badge`, `Input`, `EmptyState`, `Spinner`), shared components (`BrandLogo`, `PageHeader`, `ErrorBoundary`, `ProtectedRoute`), hooks, responsive `MainLayout`/`AuthLayout`, pages, and `AppRouter`.
+Updated `Source-Code/README.md`, fixed `useMediaQuery` with `useSyncExternalStore` for React 19 ESLint compliance, and verified `npm run check` and HTTP 200 dev server routes.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [49b14dc] - 2026-12-24 15:05:12 IST
 
 - **Progression**: `b7b7e78` --> `49b14dc`
