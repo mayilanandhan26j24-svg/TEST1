@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fa379e6] - 2026-12-24 15:44:13 IST
+
+- **Progression**: `7a9dd16` --> `3f83b81` --> `fa379e6`
+- **Old Commit Hash**: `7a9dd16`
+- **New Commit Hash**: `fa379e6`
+- **Timestamp (IST)**: `2026-12-24 15:44:13 IST`
+- **Commit Message**: `feat: add responsive Fixora navigation and route pages`
+
+### Progression Summary
+Added a dedicated responsive `Navbar` component (`src/components/common/Navbar.tsx`) with desktop active underline/pill states, Escape-closable mobile/tablet drawer, accessible ARIA attributes, and an `Explore Examples` primary CTA.
+Updated `PRIMARY_NAV_ITEMS` and `ROUTES` for Home (`/`), Learn (`/learn`), Examples (`/examples`, with `/complaints` redirecting cleanly), Complaint Guide (`/complaint-guide`), Saved Collection (`/collections`), and About (`/about`).
+Created `LearnPage`, `ComplaintGuidePage`, and `AboutPage`, wired them into `AppRouter` and `MainLayout`, and verified `npm run check` and HTTP 200 across all 6 navigation routes.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [7a9dd16] - 2026-12-24 15:41:21 IST
 
 - **Progression**: `e8322b6` --> `47b668c` --> `7a9dd16`
