@@ -1,0 +1,26 @@
+import { Loader2 } from 'lucide-react';
+import { cn } from '@/utils/cn';
+
+interface SpinnerProps {
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+  label?: string;
+}
+
+const SIZE_CLASSES: Record<NonNullable<SpinnerProps['size']>, string> = {
+  sm: 'h-4 w-4',
+  md: 'h-6 w-6',
+  lg: 'h-8 w-8',
+};
+
+export function Spinner({ size = 'md', className, label = 'Loading' }: SpinnerProps) {
+  return (
+    <span role="status" aria-label={label} className="inline-flex items-center">
+      <Loader2
+        aria-hidden="true"
+        className={cn('animate-spin text-brand-600', SIZE_CLASSES[size], className)}
+      />
+      <span className="sr-only">{label}</span>
+    </span>
+  );
+}
