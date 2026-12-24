@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f39aafb] - 2026-12-24 15:47:05 IST
+
+- **Progression**: `fa379e6` --> `86409fa` --> `f39aafb`
+- **Old Commit Hash**: `fa379e6`
+- **New Commit Hash**: `f39aafb`
+- **Timestamp (IST)**: `2026-12-24 15:47:05 IST`
+- **Commit Message**: `feat: build Fixora learning dashboard`
+
+### Progression Summary
+Added `DifficultyLevel`, `LearningTopic`, and `RecentlyViewedEntry` models (`src/types/learning.ts`), persistence keys in `STORAGE_KEYS`, and 12 curated apartment complaint topics (`src/data/learningTopics.ts`) spanning all 8 categories.
+Created reusable `TopicCard` and accessible `TopicReaderModal` components (`src/components/learning/`) with bookmarking, completion toggles, sample opening sentences, key takeaways, and checklists.
+Implemented the full `/learn` dashboard in `src/pages/LearnPage.tsx` with debounced search, category pills, difficulty selector, reading progress bar, recently viewed strip, saved-items summary card, and localStorage persistence.
+Verified `npm run check` (0 errors, 0 warnings) and confirmed `/learn` responds with HTTP 200 on the Vite dev server.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [fa379e6] - 2026-12-24 15:44:13 IST
 
 - **Progression**: `7a9dd16` --> `3f83b81` --> `fa379e6`
