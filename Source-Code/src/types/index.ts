@@ -32,3 +32,9 @@ export type {
   CreateCollectionPayload,
   UpdateCollectionPayload,
 } from './collection';
+
+export type {
+  DifficultyLevel,
+  LearningTopic,
+  RecentlyViewedEntry,
+} from './learning';

@@ -2,6 +2,9 @@ export const STORAGE_KEYS = {
   savedCollections: 'fixora.collections.v1',
   userPreferences: 'fixora.preferences.v1',
   authSession: 'fixora.session.v1',
+  completedTopics: 'fixora.learning.completed.v1',
+  recentlyViewedTopics: 'fixora.learning.recent.v1',
+  savedTopicIds: 'fixora.learning.saved.v1',
 } as const;
 
 export const COMPLAINT_CATEGORIES = [
