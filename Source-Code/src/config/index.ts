@@ -1,5 +1,10 @@
 export { env } from './env';
-export { ROUTES, PRIMARY_NAV_ITEMS, type NavItemConfig } from './routes';
+export {
+  ROUTES,
+  PRIMARY_NAV_ITEMS,
+  getLearnTopicPath,
+  type NavItemConfig,
+} from './routes';
 export {
   STORAGE_KEYS,
   COMPLAINT_CATEGORIES,

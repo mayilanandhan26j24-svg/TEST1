@@ -36,6 +36,8 @@ export type {
 export type {
   DifficultyLevel,
   LearningTopic,
+  TopicExampleMessage,
+  LearningTopicDetail,
   RecentlyViewedEntry,
 } from './learning';
 

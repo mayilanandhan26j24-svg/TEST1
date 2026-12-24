@@ -1,6 +1,7 @@
 export const ROUTES = {
   home: '/',
   learn: '/learn',
+  learnTopic: '/learn/:topicId',
   examples: '/examples',
   complaints: '/examples',
   complaintGuide: '/complaint-guide',
@@ -9,6 +10,10 @@ export const ROUTES = {
   designSystem: '/design-system',
   login: '/login',
 } as const;
+
+export function getLearnTopicPath(topicId: string): string {
+  return `/learn/${topicId}`;
+}
 
 export interface NavItemConfig {
   label: string;

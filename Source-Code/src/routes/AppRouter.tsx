@@ -11,6 +11,7 @@ import {
   LearnPage,
   LoginPage,
   NotFoundPage,
+  TopicDetailPage,
 } from '@/pages';
 
 /**
@@ -24,6 +25,7 @@ export function AppRouter() {
         <Route element={<MainLayout />}>
           <Route path={ROUTES.home} element={<HomePage />} />
           <Route path={ROUTES.learn} element={<LearnPage />} />
+          <Route path={ROUTES.learnTopic} element={<TopicDetailPage />} />
           <Route path={ROUTES.examples} element={<ComplaintsPage />} />
           <Route
             path="/complaints"

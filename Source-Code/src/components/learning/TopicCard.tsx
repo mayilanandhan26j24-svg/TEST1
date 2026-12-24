@@ -1,7 +1,7 @@
+import { Link } from 'react-router-dom';
 import { Bookmark, CheckCircle2, Clock } from 'lucide-react';
 import {
   Badge,
-  Button,
   Card,
   CardDescription,
   CardFooter,
@@ -9,6 +9,7 @@ import {
   CardTitle,
   type BadgeTone,
 } from '@/components/ui';
+import { getLearnTopicPath } from '@/config/routes';
 import { CATEGORY_LABELS, DIFFICULTY_LABELS } from '@/data/learningTopics';
 import type { DifficultyLevel, LearningTopic } from '@/types';
 import { cn } from '@/utils/cn';
@@ -23,7 +24,6 @@ export interface TopicCardProps {
   topic: LearningTopic;
   isCompleted: boolean;
   isSaved: boolean;
-  onOpen: (topic: LearningTopic) => void;
   onToggleSave: (topicId: string) => void;
 }
 
@@ -31,9 +31,10 @@ export function TopicCard({
   topic,
   isCompleted,
   isSaved,
-  onOpen,
   onToggleSave,
 }: TopicCardProps) {
+  const detailPath = getLearnTopicPath(topic.id);
+
   return (
     <Card interactive className="flex h-full flex-col">
       <CardHeader className="flex-1">
@@ -63,7 +64,11 @@ export function TopicCard({
           </button>
         </div>
 
-        <CardTitle className="text-base leading-snug">{topic.title}</CardTitle>
+        <Link to={detailPath} className="group block">
+          <CardTitle className="text-base leading-snug group-hover:text-brand-700">
+            {topic.title}
+          </CardTitle>
+        </Link>
         <CardDescription>{topic.summary}</CardDescription>
       </CardHeader>
 
@@ -81,9 +86,17 @@ export function TopicCard({
           )}
         </div>
 
-        <Button size="sm" variant={isCompleted ? 'outline' : 'primary'} onClick={() => onOpen(topic)}>
+        <Link
+          to={detailPath}
+          className={cn(
+            'inline-flex min-h-8 items-center justify-center rounded-[var(--radius-control)] px-3 py-1.5 text-xs font-medium transition-colors',
+            isCompleted
+              ? 'border border-surface-border-strong bg-white text-slate-800 hover:border-brand-600 hover:bg-brand-50/60 hover:text-brand-800'
+              : 'bg-brand-600 text-white shadow-xs hover:bg-brand-700',
+          )}
+        >
           {isCompleted ? 'Review' : 'Read topic'}
-        </Button>
+        </Link>
       </CardFooter>
     </Card>
   );

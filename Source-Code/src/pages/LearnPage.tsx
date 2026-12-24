@@ -9,7 +9,7 @@ import {
   Search,
 } from 'lucide-react';
 import { PageHeader } from '@/components/common/PageHeader';
-import { TopicCard, TopicReaderModal } from '@/components/learning';
+import { TopicCard } from '@/components/learning';
 import {
   Badge,
   Button,
@@ -22,7 +22,12 @@ import {
   Input,
   Select,
 } from '@/components/ui';
-import { COMPLAINT_CATEGORIES, ROUTES, STORAGE_KEYS } from '@/config';
+import {
+  COMPLAINT_CATEGORIES,
+  ROUTES,
+  STORAGE_KEYS,
+  getLearnTopicPath,
+} from '@/config';
 import {
   CATEGORY_LABELS,
   DIFFICULTY_LABELS,
@@ -44,8 +49,6 @@ const DIFFICULTY_OPTIONS = [
   { label: 'Advanced', value: 'advanced' },
 ] as const;
 
-const MAX_RECENT_ITEMS = 5;
-
 export function LearnPage() {
   useDocumentTitle('Learn');
 
@@ -53,9 +56,8 @@ export function LearnPage() {
   const [selectedCategory, setSelectedCategory] = useState<ComplaintCategory | 'all'>('all');
   const [selectedDifficulty, setSelectedDifficulty] = useState<DifficultyLevel | 'all'>('all');
   const [savedOnly, setSavedOnly] = useState(false);
-  const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
 
-  const [completedIds, setCompletedIds] = useLocalStorage<string[]>(
+  const [completedIds] = useLocalStorage<string[]>(
     STORAGE_KEYS.completedTopics,
     [],
   );
@@ -63,7 +65,7 @@ export function LearnPage() {
     STORAGE_KEYS.savedTopicIds,
     [],
   );
-  const [recentEntries, setRecentEntries] = useLocalStorage<RecentlyViewedEntry[]>(
+  const [recentEntries] = useLocalStorage<RecentlyViewedEntry[]>(
     STORAGE_KEYS.recentlyViewedTopics,
     [],
   );
@@ -123,31 +125,11 @@ export function LearnPage() {
     });
   }, [debouncedSearch, savedIds, savedOnly, selectedCategory, selectedDifficulty]);
 
-  const activeTopic = activeTopicId ? (topicMap.get(activeTopicId) ?? null) : null;
   const hasFilters =
     Boolean(searchQuery) ||
     selectedCategory !== 'all' ||
     selectedDifficulty !== 'all' ||
     savedOnly;
-
-  const handleOpenTopic = (topic: LearningTopic) => {
-    setActiveTopicId(topic.id);
-    setRecentEntries((previous) => {
-      const filtered = previous.filter((entry) => entry.topicId !== topic.id);
-      return [{ topicId: topic.id, viewedAt: new Date().toISOString() }, ...filtered].slice(
-        0,
-        MAX_RECENT_ITEMS,
-      );
-    });
-  };
-
-  const handleToggleComplete = (topicId: string) => {
-    setCompletedIds((previous) =>
-      previous.includes(topicId)
-        ? previous.filter((id) => id !== topicId)
-        : [...previous, topicId],
-    );
-  };
 
   const handleToggleSave = (topicId: string) => {
     setSavedIds((previous) =>
@@ -264,14 +246,13 @@ export function LearnPage() {
               <ul className="space-y-1.5">
                 {savedTopics.slice(0, 3).map((topic) => (
                   <li key={topic.id}>
-                    <button
-                      type="button"
-                      onClick={() => handleOpenTopic(topic)}
-                      className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg bg-white px-3 py-1.5 text-left text-xs font-medium text-slate-800 ring-1 ring-surface-border transition-colors hover:border-brand-300 hover:text-brand-800"
+                    <Link
+                      to={getLearnTopicPath(topic.id)}
+                      className="flex w-full items-center justify-between gap-2 rounded-lg bg-white px-3 py-1.5 text-left text-xs font-medium text-slate-800 ring-1 ring-surface-border transition-colors hover:border-brand-300 hover:text-brand-800"
                     >
                       <span className="truncate">{topic.title}</span>
                       <Badge tone="neutral">{CATEGORY_LABELS[topic.category]}</Badge>
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -296,11 +277,10 @@ export function LearnPage() {
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             {recentTopics.map(({ topic, viewedAt }) => (
-              <button
+              <Link
                 key={topic.id}
-                type="button"
-                onClick={() => handleOpenTopic(topic)}
-                className="flex cursor-pointer flex-col items-start gap-1 rounded-[var(--radius-control)] border border-surface-border bg-white p-3 text-left transition-colors hover:border-brand-300 hover:bg-brand-50/40"
+                to={getLearnTopicPath(topic.id)}
+                className="flex flex-col items-start gap-1 rounded-[var(--radius-control)] border border-surface-border bg-white p-3 text-left transition-colors hover:border-brand-300 hover:bg-brand-50/40"
               >
                 <span className="line-clamp-1 text-xs font-semibold text-slate-900">
                   {topic.title}
@@ -308,7 +288,7 @@ export function LearnPage() {
                 <span className="text-[11px] text-slate-500">
                   {CATEGORY_LABELS[topic.category]} · {formatRelativeTime(viewedAt)}
                 </span>
-              </button>
+              </Link>
             ))}
           </div>
         )}
@@ -415,21 +395,11 @@ export function LearnPage() {
               topic={topic}
               isCompleted={completedIds.includes(topic.id)}
               isSaved={savedIds.includes(topic.id)}
-              onOpen={handleOpenTopic}
               onToggleSave={handleToggleSave}
             />
           ))}
         </section>
       )}
-
-      <TopicReaderModal
-        topic={activeTopic}
-        isCompleted={activeTopic ? completedIds.includes(activeTopic.id) : false}
-        isSaved={activeTopic ? savedIds.includes(activeTopic.id) : false}
-        onClose={() => setActiveTopicId(null)}
-        onToggleComplete={handleToggleComplete}
-        onToggleSave={handleToggleSave}
-      />
     </div>
   );
 }

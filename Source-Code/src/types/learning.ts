@@ -15,6 +15,22 @@ export interface LearningTopic {
   checklist: readonly string[];
 }
 
+export interface TopicExampleMessage {
+  subject: string;
+  body: string;
+}
+
+export interface LearningTopicDetail {
+  overview: string;
+  commonCauses: readonly string[];
+  recommendedActions: readonly string[];
+  communicationTips: readonly string[];
+  evidenceChecklist: readonly string[];
+  escalationSteps: readonly string[];
+  exampleMessage: TopicExampleMessage;
+  relatedTopicIds: readonly ID[];
+}
+
 export interface RecentlyViewedEntry {
   topicId: ID;
   viewedAt: ISODateString;
