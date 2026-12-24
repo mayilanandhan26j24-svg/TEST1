@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [76bad1e] - 2026-12-24 15:55:40 IST
+
+- **Progression**: `9ede343` --> `15aa87c` --> `76bad1e`
+- **Old Commit Hash**: `9ede343`
+- **New Commit Hash**: `76bad1e`
+- **Timestamp (IST)**: `2026-12-24 15:55:40 IST`
+- **Commit Message**: `feat: add detailed topic pages for all learning topics`
+
+### Progression Summary
+Added `LearningTopicDetail` and `TopicExampleMessage` types (`src/types/learning.ts`) and authored rich structured detail guides for all 12 learning topics (`src/data/learningTopicDetails.ts`).
+Built `TopicDetailPage.tsx` at `/learn/:topicId` featuring complaint overview, common causes, recommended actions, communication tips, interactive evidence checklist, escalation steps, copyable example message, related topics, bookmark toggle, and mark-as-read persistence.
+Updated `TopicCard`, `LearnPage`, `routes.ts`, `config/index.ts`, `pages/index.ts`, and `AppRouter.tsx` so cards, saved items, and recently viewed links open full topic pages cleanly, then verified `npm run check` and HTTP 200.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [9ede343] - 2026-12-24 15:50:24 IST
 
 - **Progression**: `f39aafb` --> `aa6bad6` --> `9ede343`
