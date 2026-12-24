@@ -104,14 +104,109 @@ export function MainLayout() {
       </main>
 
       <footer className="border-t border-surface-border bg-white">
-        <Container className="flex flex-col items-center justify-between gap-3 py-5 text-xs text-slate-600 sm:flex-row">
-          <p>{env.appName} — Community apartment complaint management &amp; learning.</p>
-          <div className="flex items-center gap-4">
-            <Link to={ROUTES.designSystem} className="font-medium text-brand-700 hover:underline">
-              Design System
-            </Link>
-            <span className="text-slate-400">|</span>
-            <span>Accessible WCAG AA theme</span>
+        <Container className="py-10">
+          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="space-y-3">
+              <BrandLogo />
+              <p className="max-w-xs text-sm leading-relaxed text-slate-600">
+                A calm, beginner-friendly apartment complaint learning hub built for
+                residents, tenants, and community teams.
+              </p>
+            </div>
+
+            <div>
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
+                Explore
+              </h2>
+              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+                {PRIMARY_NAV_ITEMS.map((item) => (
+                  <li key={item.to}>
+                    <Link
+                      to={item.to}
+                      className="transition-colors hover:text-brand-700 hover:underline"
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
+                Popular Topics
+              </h2>
+              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+                <li>
+                  <Link
+                    to={`${ROUTES.complaints}?category=plumbing`}
+                    className="transition-colors hover:text-brand-700 hover:underline"
+                  >
+                    Plumbing &amp; Water
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to={`${ROUTES.complaints}?category=electrical`}
+                    className="transition-colors hover:text-brand-700 hover:underline"
+                  >
+                    Electrical &amp; Lighting
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to={`${ROUTES.complaints}?category=maintenance`}
+                    className="transition-colors hover:text-brand-700 hover:underline"
+                  >
+                    Common Areas
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to={`${ROUTES.complaints}?category=security`}
+                    className="transition-colors hover:text-brand-700 hover:underline"
+                  >
+                    Security &amp; Gate Access
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-900">
+                Account &amp; Info
+              </h2>
+              <ul className="mt-3 space-y-2 text-sm text-slate-600">
+                <li>
+                  <Link
+                    to={ROUTES.login}
+                    className="transition-colors hover:text-brand-700 hover:underline"
+                  >
+                    Sign in (Coming soon)
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to={ROUTES.designSystem}
+                    className="transition-colors hover:text-brand-700 hover:underline"
+                  >
+                    Accessible UI guide
+                  </Link>
+                </li>
+                <li className="text-xs leading-relaxed text-slate-500">
+                  Statistics shown on the landing page are illustrative examples for
+                  learning purposes.
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-surface-border pt-6 text-xs text-slate-500 sm:flex-row">
+            <p>
+              © {new Date().getFullYear()} {env.appName}. Community apartment complaint
+              application.
+            </p>
+            <p>Built with WCAG AA-friendly colors &amp; responsive layouts.</p>
           </div>
         </Container>
       </footer>
