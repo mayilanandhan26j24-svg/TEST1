@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b959269] - 2026-12-24 15:58:47 IST
+
+- **Progression**: `76bad1e` --> `788d343` --> `b959269`
+- **Old Commit Hash**: `76bad1e`
+- **New Commit Hash**: `b959269`
+- **Timestamp (IST)**: `2026-12-24 15:58:47 IST`
+- **Commit Message**: `feat: build searchable apartment complaint examples section`
+
+### Progression Summary
+Added `ComplaintScenario` and `ScenarioMessage` types (`src/types/scenario.ts`) and 10 realistic apartment complaint scenarios in `src/data/complaintScenarios.json` spanning all 8 categories.
+Created `ScenarioCard.tsx` (`src/components/examples/`) displaying situation, issue category, priority, unit context, recommended response, copyable sample message, expected resolution, lessons learned, and tags.
+Upgraded `/examples` (`ComplaintsPage.tsx`) with debounced search, priority selector, URL-synced category filter pills (`?category=`), result counts, and empty/reset states, then verified `npm run check` and HTTP 200.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [76bad1e] - 2026-12-24 15:55:40 IST
 
 - **Progression**: `9ede343` --> `15aa87c` --> `76bad1e`
