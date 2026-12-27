@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c582c79] - 2026-12-27 22:44:04 IST
+
+- **Progression**: `95a080d` --> `3496b5a` --> `c582c79`
+- **Old Commit Hash**: `95a080d`
+- **New Commit Hash**: `c582c79`
+- **Timestamp (IST)**: `2026-12-27 22:44:04 IST`
+- **Commit Message**: `test: add Vitest feature tests, lazy loading, and PageLoader`
+
+### Progression Summary
+Added `vitest`, `jsdom`, `@testing-library/react`, `@testing-library/jest-dom`, and `@testing-library/user-event`, configured `vitest.config.ts` and `src/test/setup.ts`, and wired `test`/`test:watch` into `npm run check`.
+Wrote 7 test suites (17 passing tests) covering navigation (`navigation.test.tsx`), topic filtering/bookmarking (`topicFiltering.test.tsx`), Saved Collection (`savingContent.test.tsx`), complaint form validation & draft persistence (`complaintForm.test.tsx`), tracking statuses & comments (`trackingStatus.test.tsx`), auth & password validation (`authStates.test.tsx`), and `ErrorBoundary` fallback (`errorBoundary.test.tsx`).
+Added `PageLoader.tsx` with `React.lazy` + `Suspense` route code-splitting in `AppRouter.tsx` (reducing main bundle to 303.52 kB with zero chunk warnings) and added `role="alert"` + `Try again` reset to `ErrorBoundary.tsx`.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [95a080d] - 2026-12-27 22:40:30 IST
 
 - **Progression**: `37547e8` --> `09c1c6d` --> `95a080d`
