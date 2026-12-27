@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [95a080d] - 2026-12-27 22:40:30 IST
+
+- **Progression**: `37547e8` --> `09c1c6d` --> `95a080d`
+- **Old Commit Hash**: `37547e8`
+- **New Commit Hash**: `95a080d`
+- **Timestamp (IST)**: `2026-12-27 22:40:30 IST`
+- **Commit Message**: `fix: refine responsive layouts, modals, tables, and touch UX`
+
+### Progression Summary
+Added `overflow-x: clip` and `touch-action: manipulation` in `globals.css`, switched layouts (`MainLayout`, `AuthLayout`, `ErrorBoundary`) to `min-h-dvh`, and capped the mobile `Navbar` drawer height at `calc(100dvh - 4rem)` with scrolling.
+Refined `Modal.tsx` with `max-h-[90dvh]` flex layout and compact mobile padding, scaled `Card` padding responsively, and changed form controls (`Input`, `Textarea`, `Select`, `TrackingCard`) to `text-base sm:text-sm` to prevent iOS auto-zoom.
+Enlarged mobile touch targets (`h-10 w-10 sm:h-8 sm:w-8`) on card/bookmark/remove buttons, added mobile swipe hints above all 5 tables, made `AdminDashboardPage` tabs horizontally scrollable on narrow screens, constrained `ExampleDetailPage` prev/next links, and tuned `HomePage` hero heading sizing.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [37547e8] - 2026-12-27 22:38:07 IST
 
 - **Progression**: `c7a3562` --> `a3f8850` --> `37547e8`
