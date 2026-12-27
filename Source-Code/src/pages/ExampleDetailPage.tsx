@@ -39,6 +39,7 @@ import type {
   ComplaintPriority,
   ComplaintScenario,
   ComplaintScenarioDetail,
+  RecentlyViewedExampleEntry,
   TimelineStageStatus,
 } from '@/types';
 import { cn } from '@/utils/cn';
@@ -90,9 +91,25 @@ export function ExampleDetailPage() {
 
   useDocumentTitle(scenario ? scenario.title : 'Example Not Found');
 
+  const [, setRecentExamples] = useLocalStorage<RecentlyViewedExampleEntry[]>(
+    STORAGE_KEYS.recentlyViewedExamples,
+    [],
+  );
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [exampleId]);
+
+  useEffect(() => {
+    if (!scenario) return;
+    setRecentExamples((previous) => {
+      const filtered = previous.filter((entry) => entry.exampleId !== scenario.id);
+      return [
+        { exampleId: scenario.id, viewedAt: new Date().toISOString() },
+        ...filtered,
+      ].slice(0, 5);
+    });
+  }, [scenario, setRecentExamples]);
 
   if (!scenario || !detail) {
     return (

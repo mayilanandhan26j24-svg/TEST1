@@ -43,3 +43,8 @@ export interface ComplaintScenarioDetail {
   resolutionProcess: readonly string[];
   finalOutcome: string;
 }
+
+export interface RecentlyViewedExampleEntry {
+  exampleId: ID;
+  viewedAt: string;
+}

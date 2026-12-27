@@ -55,10 +55,13 @@ export type {
   TimelineEvent,
   InvolvedParty,
   ComplaintScenarioDetail,
+  RecentlyViewedExampleEntry,
 } from './scenario';
 
 export type {
   AttachmentMeta,
+  DraftComplaint,
+  SavedDraftRecord,
   SubmittedComplaint,
 } from './submission';
 

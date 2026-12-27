@@ -13,6 +13,7 @@ import {
 } from '@/data/trackingData';
 import { useDebounce, useDocumentTitle, useLocalStorage } from '@/hooks';
 import type {
+  SavedDraftRecord,
   SubmittedComplaint,
   TrackedComplaint,
   TrackingComment,
@@ -30,6 +31,10 @@ export function TrackingPage() {
     STORAGE_KEYS.submittedComplaints,
     [],
   );
+  const [savedDrafts] = useLocalStorage<SavedDraftRecord[]>(
+    STORAGE_KEYS.draftComplaints,
+    [],
+  );
   const [overrides, setOverrides] = useLocalStorage<
     Record<string, TrackingOverride>
   >(STORAGE_KEYS.trackingOverrides, {});
@@ -39,6 +44,28 @@ export function TrackingPage() {
   const debouncedSearch = useDebounce(searchQuery.trim().toLowerCase(), 180);
 
   const allTracked: TrackedComplaint[] = useMemo(() => {
+    const draftItems: TrackedComplaint[] = savedDrafts.map((item) => ({
+      id: item.referenceId,
+      title: item.title,
+      category: item.category,
+      urgency: item.urgency,
+      location: item.location,
+      status: 'draft',
+      createdAt: item.savedAt,
+      updatedAt: item.savedAt,
+      comments: [
+        {
+          id: `${item.referenceId}-draft`,
+          author: 'System',
+          role: 'system',
+          body: item.description,
+          createdAt: item.savedAt,
+        },
+      ],
+      nextAction: TRACKING_STATUS_META.draft.defaultNextAction,
+      isUserSubmitted: true,
+    }));
+
     const userItems: TrackedComplaint[] = submittedComplaints.map((item) => ({
       id: item.referenceId,
       title: item.title,
@@ -61,7 +88,7 @@ export function TrackingPage() {
       isUserSubmitted: true,
     }));
 
-    return [...userItems, ...SAMPLE_TRACKED_COMPLAINTS].map((item) => {
+    return [...draftItems, ...userItems, ...SAMPLE_TRACKED_COMPLAINTS].map((item) => {
       const override = overrides[item.id];
       if (!override) return item;
       const nextStatus = override.status ?? item.status;
@@ -78,7 +105,7 @@ export function TrackingPage() {
             : item.nextAction,
       };
     });
-  }, [overrides, submittedComplaints]);
+  }, [overrides, savedDrafts, submittedComplaints]);
 
   const countsByStatus = useMemo(() => {
     const counts: Record<TrackingStatus, number> = {

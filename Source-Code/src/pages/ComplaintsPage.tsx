@@ -1,15 +1,24 @@
 import { useMemo, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { RotateCcw, Search } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { History, RotateCcw, Search } from 'lucide-react';
 import { PageHeader } from '@/components/common/PageHeader';
 import { ScenarioCard } from '@/components/examples';
 import { Button, EmptyState, Input, Select } from '@/components/ui';
-import { COMPLAINT_CATEGORIES } from '@/config/constants';
+import {
+  COMPLAINT_CATEGORIES,
+  STORAGE_KEYS,
+  getExampleDetailPath,
+} from '@/config';
 import { COMPLAINT_SCENARIOS } from '@/data/complaintScenarios';
 import { CATEGORY_LABELS } from '@/data/learningTopics';
-import { useDebounce, useDocumentTitle } from '@/hooks';
-import type { ComplaintCategory, ComplaintPriority } from '@/types';
-import { cn } from '@/utils/cn';
+import { useDebounce, useDocumentTitle, useLocalStorage } from '@/hooks';
+import type {
+  ComplaintCategory,
+  ComplaintPriority,
+  ComplaintScenario,
+  RecentlyViewedExampleEntry,
+} from '@/types';
+import { cn, formatRelativeTime } from '@/utils';
 
 const PRIORITY_OPTIONS = [
   { label: 'All priorities', value: 'all' },
@@ -37,7 +46,28 @@ export function ComplaintsPage() {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPriority, setSelectedPriority] = useState<ComplaintPriority | 'all'>('all');
+  const [recentEntries] = useLocalStorage<RecentlyViewedExampleEntry[]>(
+    STORAGE_KEYS.recentlyViewedExamples,
+    [],
+  );
   const debouncedSearch = useDebounce(searchQuery.trim().toLowerCase(), 180);
+
+  const recentExamples = useMemo(
+    () =>
+      recentEntries
+        .map((entry) => {
+          const scenario = COMPLAINT_SCENARIOS.find(
+            (item) => item.id === entry.exampleId,
+          );
+          return scenario ? { scenario, viewedAt: entry.viewedAt } : null;
+        })
+        .filter(
+          (item): item is { scenario: ComplaintScenario; viewedAt: string } =>
+            item !== null,
+        )
+        .slice(0, 4),
+    [recentEntries],
+  );
 
   const handleCategoryChange = (category: ComplaintCategory | 'all') => {
     const next = new URLSearchParams(searchParams);
@@ -93,6 +123,34 @@ export function ComplaintsPage() {
         title="Complaint Examples"
         description="Explore realistic apartment complaint scenarios with recommended responses, copyable sample messages, expected outcomes, and lessons learned."
       />
+
+      {/* Recently Viewed Examples */}
+      {recentExamples.length > 0 && (
+        <section aria-labelledby="recent-examples" className="space-y-3">
+          <div className="flex items-center gap-2">
+            <History className="h-4 w-4 text-brand-700" aria-hidden="true" />
+            <h2 id="recent-examples" className="text-sm font-semibold text-slate-900">
+              Recently Viewed Examples
+            </h2>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {recentExamples.map(({ scenario, viewedAt }) => (
+              <Link
+                key={scenario.id}
+                to={getExampleDetailPath(scenario.id)}
+                className="flex flex-col items-start gap-1 rounded-[var(--radius-control)] border border-surface-border bg-white p-3 text-left transition-colors hover:border-brand-300 hover:bg-brand-50/40"
+              >
+                <span className="line-clamp-1 text-xs font-semibold text-slate-900">
+                  {scenario.title}
+                </span>
+                <span className="text-[11px] text-slate-500">
+                  {CATEGORY_LABELS[scenario.category]} · {formatRelativeTime(viewedAt)}
+                </span>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Search & Filter Controls */}
       <section

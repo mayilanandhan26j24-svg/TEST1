@@ -9,6 +9,7 @@ import {
   Lightbulb,
   Paperclip,
   RotateCcw,
+  Save,
   Trash2,
 } from 'lucide-react';
 import { PageHeader } from '@/components/common/PageHeader';
@@ -36,10 +37,11 @@ import type {
   AttachmentMeta,
   ComplaintCategory,
   ComplaintPriority,
+  DraftComplaint,
+  SavedDraftRecord,
   SubmittedComplaint,
 } from '@/types';
-import { cn } from '@/utils/cn';
-import { formatDate } from '@/utils/formatters';
+import { cn, formatDate, formatRelativeTime, readStorage } from '@/utils';
 
 const CATEGORY_OPTIONS = COMPLAINT_CATEGORIES.map((value) => ({
   label: CATEGORY_LABELS[value],
@@ -208,26 +210,70 @@ export function SubmitComplaintPage() {
     STORAGE_KEYS.submittedComplaints,
     [],
   );
+  const [, setDraftRecords] = useLocalStorage<SavedDraftRecord[]>(
+    STORAGE_KEYS.draftComplaints,
+    [],
+  );
+  const [, setStoredDraft, resetStoredDraft] = useLocalStorage<DraftComplaint | null>(
+    STORAGE_KEYS.complaintDraft,
+    null,
+  );
 
-  const [values, setValues] = useState<FormValues>(INITIAL_VALUES);
-  const [attachments, setAttachments] = useState<AttachmentMeta[]>([]);
+  const [initialDraft] = useState<DraftComplaint | null>(() =>
+    readStorage<DraftComplaint | null>(STORAGE_KEYS.complaintDraft, null),
+  );
+
+  const [values, setValues] = useState<FormValues>(() =>
+    initialDraft
+      ? {
+          title: initialDraft.title,
+          category: initialDraft.category,
+          description: initialDraft.description,
+          location: initialDraft.location,
+          urgency: initialDraft.urgency,
+          dateObserved: initialDraft.dateObserved || getTodayIsoDate(),
+          preferredResolution: initialDraft.preferredResolution,
+          contactName: initialDraft.contactName,
+          contactEmail: initialDraft.contactEmail,
+          contactPhone: initialDraft.contactPhone,
+          confirmedAccurate: initialDraft.confirmedAccurate,
+        }
+      : INITIAL_VALUES,
+  );
+  const [attachments, setAttachments] = useState<AttachmentMeta[]>(() =>
+    initialDraft ? [...initialDraft.attachments] : [],
+  );
+  const [lastSavedAt, setLastSavedAt] = useState<string | null>(
+    () => initialDraft?.updatedAt ?? null,
+  );
+  const [draftNotice, setDraftNotice] = useState<string | null>(null);
   const [errors, setErrors] = useState<FormErrors>({});
   const [hasAttemptedSubmit, setHasAttemptedSubmit] = useState(false);
   const [submittedRecord, setSubmittedRecord] = useState<SubmittedComplaint | null>(null);
   const [copiedRef, setCopiedRef] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const updateField = <K extends keyof FormValues>(key: K, value: FormValues[K]) => {
-    setValues((prev) => {
-      const next = { ...prev, [key]: value };
-      if (hasAttemptedSubmit) {
-        setErrors((prevErrors) => {
-          const validated = validateForm(next);
-          return { ...validated, attachments: prevErrors.attachments };
-        });
-      }
-      return next;
+  const persistWorkingDraft = (nextValues: FormValues, nextAttachments: AttachmentMeta[]) => {
+    const now = new Date().toISOString();
+    setStoredDraft({
+      ...nextValues,
+      attachments: nextAttachments,
+      updatedAt: now,
     });
+    setLastSavedAt(now);
+    setDraftNotice(null);
+  };
+
+  const updateField = <K extends keyof FormValues>(key: K, value: FormValues[K]) => {
+    const next = { ...values, [key]: value };
+    setValues(next);
+    persistWorkingDraft(next, attachments);
+    if (hasAttemptedSubmit) {
+      setErrors((prevErrors) => {
+        const validated = validateForm(next);
+        return { ...validated, attachments: prevErrors.attachments };
+      });
+    }
   };
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -267,13 +313,33 @@ export function SubmitComplaintPage() {
     }
 
     setAttachments(nextList);
+    persistWorkingDraft(values, nextList);
     setErrors((prev) => ({ ...prev, attachments: fileError }));
     if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   const removeAttachment = (index: number) => {
-    setAttachments((prev) => prev.filter((_, idx) => idx !== index));
+    const nextList = attachments.filter((_, idx) => idx !== index);
+    setAttachments(nextList);
+    persistWorkingDraft(values, nextList);
     setErrors((prev) => ({ ...prev, attachments: undefined }));
+  };
+
+  const handleSaveAsDraft = () => {
+    const draftTitle = values.title.trim() || 'Untitled complaint draft';
+    const now = new Date().toISOString();
+    const record: SavedDraftRecord = {
+      referenceId: `FX-DRF-${String(Math.floor(1000 + Math.random() * 9000))}`,
+      title: draftTitle,
+      category: (values.category || 'other') as ComplaintCategory,
+      description: values.description.trim() || 'Draft saved locally before submission.',
+      location: values.location.trim() || 'Location pending',
+      urgency: (values.urgency || 'medium') as ComplaintPriority,
+      savedAt: now,
+    };
+    setDraftRecords((prev) => [record, ...prev]);
+    persistWorkingDraft(values, attachments);
+    setDraftNotice(`Saved "${draftTitle}" as ${record.referenceId} in Track Complaints.`);
   };
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -305,6 +371,9 @@ export function SubmitComplaintPage() {
     };
 
     setSubmissions((prev) => [record, ...prev]);
+    resetStoredDraft();
+    setLastSavedAt(null);
+    setDraftNotice(null);
     setSubmittedRecord(record);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -316,6 +385,9 @@ export function SubmitComplaintPage() {
     setHasAttemptedSubmit(false);
     setSubmittedRecord(null);
     setCopiedRef(false);
+    resetStoredDraft();
+    setLastSavedAt(null);
+    setDraftNotice(null);
   };
 
   const handleCopyReference = async () => {
@@ -514,6 +586,31 @@ export function SubmitComplaintPage() {
               Fix the highlighted error message{errorCount === 1 ? '' : 's'} below and try
               submitting again.
             </Alert>
+          )}
+
+          {draftNotice && (
+            <Alert tone="success" title="Draft saved">
+              {draftNotice}{' '}
+              <Link to={ROUTES.tracking} className="font-medium underline">
+                View in Tracking
+              </Link>
+            </Alert>
+          )}
+
+          {lastSavedAt && !draftNotice && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-control)] border border-brand-200 bg-brand-50/50 px-4 py-2.5 text-xs text-brand-900">
+              <span>
+                Working draft auto-saved locally ({formatRelativeTime(lastSavedAt)}). It
+                stays available after refreshing.
+              </span>
+              <button
+                type="button"
+                onClick={handleReset}
+                className="cursor-pointer font-medium text-brand-800 hover:underline"
+              >
+                Discard draft
+              </button>
+            </div>
           )}
 
           <Card>
@@ -797,9 +894,19 @@ export function SubmitComplaintPage() {
             </CardContent>
 
             <CardFooter className="flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center">
-              <Button type="button" variant="ghost" onClick={handleReset}>
-                Clear form
-              </Button>
+              <div className="flex flex-wrap gap-2">
+                <Button type="button" variant="ghost" onClick={handleReset}>
+                  Clear form
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  leftIcon={<Save className="h-4 w-4" aria-hidden="true" />}
+                  onClick={handleSaveAsDraft}
+                >
+                  Save as Draft
+                </Button>
+              </div>
               <Button type="submit" size="lg">
                 Submit Complaint
               </Button>

@@ -7,9 +7,24 @@ import {
   Select,
   Textarea,
 } from '@/components/ui';
-import { COMPLAINT_CATEGORIES } from '@/config/constants';
+import { COMPLAINT_CATEGORIES, STORAGE_KEYS } from '@/config/constants';
 import { CATEGORY_LABELS } from '@/data/learningTopics';
+import { useLocalStorage } from '@/hooks/useLocalStorage';
 import type { ComplaintCategory, ComplaintPriority } from '@/types';
+
+interface GuideDraftState {
+  category: ComplaintCategory;
+  priority: ComplaintPriority;
+  location: string;
+  description: string;
+}
+
+const DEFAULT_GUIDE_DRAFT: GuideDraftState = {
+  category: 'plumbing',
+  priority: 'medium',
+  location: 'Block B, Unit 204',
+  description: '',
+};
 
 const CATEGORY_OPTIONS = COMPLAINT_CATEGORIES.map((value) => ({
   label: CATEGORY_LABELS[value],
@@ -24,11 +39,19 @@ const PRIORITY_OPTIONS = [
 ] as const;
 
 export function DraftComplaintBuilder() {
-  const [category, setCategory] = useState<ComplaintCategory>('plumbing');
-  const [priority, setPriority] = useState<ComplaintPriority>('medium');
-  const [location, setLocation] = useState('Block B, Unit 204');
-  const [description, setDescription] = useState('');
+  const [guideDraft, setGuideDraft] = useLocalStorage<GuideDraftState>(
+    STORAGE_KEYS.guideDraft,
+    DEFAULT_GUIDE_DRAFT,
+  );
+  const { category, priority, location, description } = guideDraft;
   const [copied, setCopied] = useState(false);
+
+  const updateDraft = <K extends keyof GuideDraftState>(
+    key: K,
+    value: GuideDraftState[K],
+  ) => {
+    setGuideDraft((prev) => ({ ...prev, [key]: value }));
+  };
 
   const draft = useMemo(() => {
     const cleanLocation = location.trim() || '<Block / Unit / Landmark>';
@@ -89,13 +112,13 @@ export function DraftComplaintBuilder() {
         <Select
           label="Category"
           value={category}
-          onChange={(event) => setCategory(event.target.value as ComplaintCategory)}
+          onChange={(event) => updateDraft('category', event.target.value as ComplaintCategory)}
           options={CATEGORY_OPTIONS}
         />
         <Select
           label="Priority"
           value={priority}
-          onChange={(event) => setPriority(event.target.value as ComplaintPriority)}
+          onChange={(event) => updateDraft('priority', event.target.value as ComplaintPriority)}
           options={PRIORITY_OPTIONS}
         />
         <div className="sm:col-span-2">
@@ -103,7 +126,7 @@ export function DraftComplaintBuilder() {
             label="Location / Unit / Landmark"
             placeholder="e.g., Block B, Unit 204 or Basement 1 Pillar 4"
             value={location}
-            onChange={(event) => setLocation(event.target.value)}
+            onChange={(event) => updateDraft('location', event.target.value)}
           />
         </div>
         <div className="sm:col-span-2">
@@ -112,7 +135,7 @@ export function DraftComplaintBuilder() {
             rows={3}
             placeholder="Describe what happened, when you noticed it, and any safety precautions taken..."
             value={description}
-            onChange={(event) => setDescription(event.target.value)}
+            onChange={(event) => updateDraft('description', event.target.value)}
           />
         </div>
       </div>
