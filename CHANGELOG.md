@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f2e911b] - 2026-12-27 22:02:16 IST
+
+- **Progression**: `b959269` --> `ed5d76e` --> `f2e911b`
+- **Old Commit Hash**: `b959269`
+- **New Commit Hash**: `f2e911b`
+- **Timestamp (IST)**: `2026-12-27 22:02:16 IST`
+- **Commit Message**: `feat: add detailed case study views for complaint examples`
+
+### Progression Summary
+Extended `src/types/scenario.ts` with `TimelineEvent`, `InvolvedParty`, and `ComplaintScenarioDetail`, and authored detailed case studies for all 10 apartment complaint scenarios in `src/data/complaintScenarioDetails.ts`.
+Built `ExampleDetailPage.tsx` at `/examples/:exampleId` with severity banner, vertical status timeline, involved parties, evidence used, communication approach, numbered resolution process, copyable sample message, final outcome, lessons learned, and previous/next navigation.
+Linked `ScenarioCard` titles and `View full case study` actions to `/examples/:exampleId`, updated `routes.ts`, `config/index.ts`, `pages/index.ts`, and `AppRouter.tsx`, and verified `npm run check` and HTTP 200.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [b959269] - 2026-12-24 15:58:47 IST
 
 - **Progression**: `76bad1e` --> `788d343` --> `b959269`
