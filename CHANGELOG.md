@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9635bc4] - 2026-12-27 22:24:54 IST
+
+- **Progression**: `59a2a7b` --> `0475972` --> `9635bc4`
+- **Old Commit Hash**: `59a2a7b`
+- **New Commit Hash**: `9635bc4`
+- **Timestamp (IST)**: `2026-12-27 22:24:54 IST`
+- **Commit Message**: `feat: add authentication flow, protected routes, and profile page`
+
+### Progression Summary
+Added clear separation of authentication logic (`src/utils/passwordValidation.ts`, `src/services/authService.ts`, `src/contexts/AuthContext.tsx`, `src/hooks/useAuth.ts`) supporting Web Crypto SHA-256 salted password hashes in mock mode and seamless backend API switching via `VITE_ENABLE_MOCK_API`.
+Built `PasswordStrengthMeter.tsx`, full `LoginPage.tsx`, `RegisterPage.tsx` (with live password rules & strength meter), and protected `ProfilePage.tsx` (editable name/unit, activity summary, and Sign Out).
+Wrapped `App` in `AuthProvider`, guarded `/profile` and `/submit` with `ProtectedRoute` redirecting back via `location.state.from`, updated `Navbar`, `MainLayout`, and `HomePage`, and verified `npm run check` and HTTP 200 across auth routes.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [59a2a7b] - 2026-12-27 22:22:12 IST
 
 - **Progression**: `7f020c1` --> `1921dce` --> `59a2a7b`
