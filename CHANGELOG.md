@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [37547e8] - 2026-12-27 22:38:07 IST
+
+- **Progression**: `c7a3562` --> `a3f8850` --> `37547e8`
+- **Old Commit Hash**: `c7a3562`
+- **New Commit Hash**: `37547e8`
+- **Timestamp (IST)**: `2026-12-27 22:38:07 IST`
+- **Commit Message**: `a11y: improve keyboard nav, focus trap, contrast, and ARIA`
+
+### Progression Summary
+Added skip-to-main-content links and `#main-content` focus landmarks in `MainLayout.tsx` and `AuthLayout.tsx`, `@media (prefers-reduced-motion: reduce)` in `globals.css`, a Tab/Shift+Tab focus trap in `Modal.tsx`, and focus restoration on Escape in `Navbar.tsx`.
+Upgraded `Input`, `Textarea`, `Select`, and `TrackingCard` with `aria-required`, high-contrast `placeholder:text-slate-500`, visible `focus-visible` outlines, and linked error descriptions (`aria-invalid`/`aria-describedby`) on `SubmitComplaintPage` urgency fieldset and confirmation checkbox.
+Added keyboard arrow-key/Home/End navigation, roving `tabIndex`, `aria-controls`, and `role="tabpanel"` to `ComplaintGuidePage` and `AdminDashboardPage` tablists; added `caption` and `scope="col"` to all 5 data tables; added polite `aria-live` copy announcements; and upgraded muted `text-slate-500` labels to `text-slate-600` across 29 files.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [c7a3562] - 2026-12-27 22:34:25 IST
 
 - **Progression**: `4d45e9e` --> `dbf1653` --> `c7a3562`
