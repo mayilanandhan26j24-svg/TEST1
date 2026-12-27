@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1c18f8c] - 2026-12-27 22:11:13 IST
+
+- **Progression**: `f2e911b` --> `9c838b8` --> `1c18f8c`
+- **Old Commit Hash**: `f2e911b`
+- **New Commit Hash**: `1c18f8c`
+- **Timestamp (IST)**: `2026-12-27 22:11:13 IST`
+- **Commit Message**: `feat: build interactive 6-step Complaint Guide`
+
+### Progression Summary
+Added the `guideCompletedSteps` storage key and authored the 6-step complaint walkthrough in `src/data/complaintGuideSteps.ts` covering identifying the issue, collecting evidence, writing respectfully, submitting to the right contact, tracking responses, and fair escalation.
+Built `StepByStepGuide.tsx` with a persistent progress bar, interactive 6-step stepper, per-step checklists, wording comparison, routing table, copyable follow-up template, escalation ladder, and an embedded `DraftComplaintBuilder.tsx` generating live copy-ready complaint drafts.
+Upgraded `/complaint-guide` (`ComplaintGuidePage.tsx`) with tabs for both the 6-step guide and the existing 8-topic reference library, then verified `npm run check` and HTTP 200.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [f2e911b] - 2026-12-27 22:02:16 IST
 
 - **Progression**: `b959269` --> `ed5d76e` --> `f2e911b`
