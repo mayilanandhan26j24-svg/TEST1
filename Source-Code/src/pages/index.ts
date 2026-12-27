@@ -12,4 +12,5 @@ export { DesignSystemPage } from './DesignSystemPage';
 export { LoginPage } from './LoginPage';
 export { RegisterPage } from './RegisterPage';
 export { ProfilePage } from './ProfilePage';
+export { AdminDashboardPage } from './AdminDashboardPage';
 export { NotFoundPage } from './NotFoundPage';

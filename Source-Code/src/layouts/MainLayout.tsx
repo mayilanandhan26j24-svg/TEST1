@@ -130,6 +130,14 @@ export function MainLayout() {
                 </li>
                 <li>
                   <Link
+                    to={ROUTES.admin}
+                    className="transition-colors hover:text-brand-700 hover:underline"
+                  >
+                    Admin Dashboard
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     to={ROUTES.designSystem}
                     className="transition-colors hover:text-brand-700 hover:underline"
                   >

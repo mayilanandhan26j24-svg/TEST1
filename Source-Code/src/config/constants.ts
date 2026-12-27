@@ -14,6 +14,8 @@ export const STORAGE_KEYS = {
   draftComplaints: 'fixora.complaints.drafts.v1',
   submittedComplaints: 'fixora.complaints.submitted.v1',
   trackingOverrides: 'fixora.tracking.overrides.v1',
+  adminContentOverrides: 'fixora.admin.content.v1',
+  adminCustomContent: 'fixora.admin.customContent.v1',
 } as const;
 
 export const COMPLAINT_CATEGORIES = [

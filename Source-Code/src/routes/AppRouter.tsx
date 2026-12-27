@@ -5,6 +5,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { AuthLayout, MainLayout } from '@/layouts';
 import {
   AboutPage,
+  AdminDashboardPage,
   CollectionsPage,
   ComplaintGuidePage,
   ComplaintsPage,
@@ -67,6 +68,7 @@ export function AppRouter() {
             }
           />
           <Route path={ROUTES.about} element={<AboutPage />} />
+          <Route path={ROUTES.admin} element={<AdminDashboardPage />} />
           <Route path={ROUTES.designSystem} element={<DesignSystemPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
