@@ -51,4 +51,8 @@ export type {
 export type {
   ScenarioMessage,
   ComplaintScenario,
+  TimelineStageStatus,
+  TimelineEvent,
+  InvolvedParty,
+  ComplaintScenarioDetail,
 } from './scenario';

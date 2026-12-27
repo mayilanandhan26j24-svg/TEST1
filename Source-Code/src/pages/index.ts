@@ -2,6 +2,7 @@ export { HomePage } from './HomePage';
 export { LearnPage } from './LearnPage';
 export { TopicDetailPage } from './TopicDetailPage';
 export { ComplaintsPage } from './ComplaintsPage';
+export { ExampleDetailPage } from './ExampleDetailPage';
 export { ComplaintGuidePage } from './ComplaintGuidePage';
 export { CollectionsPage } from './CollectionsPage';
 export { AboutPage } from './AboutPage';

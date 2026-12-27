@@ -3,6 +3,7 @@ export {
   ROUTES,
   PRIMARY_NAV_ITEMS,
   getLearnTopicPath,
+  getExampleDetailPath,
   type NavItemConfig,
 } from './routes';
 export {

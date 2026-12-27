@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
+  ArrowRight,
   Check,
   CheckCircle2,
   Copy,
@@ -19,6 +21,7 @@ import {
   Divider,
   type BadgeTone,
 } from '@/components/ui';
+import { getExampleDetailPath } from '@/config';
 import { CATEGORY_LABELS } from '@/data/learningTopics';
 import type { ComplaintPriority, ComplaintScenario } from '@/types';
 
@@ -72,7 +75,11 @@ export function ScenarioCard({ scenario }: ScenarioCardProps) {
           </span>
         </div>
 
-        <CardTitle className="text-lg sm:text-xl">{scenario.title}</CardTitle>
+        <Link to={getExampleDetailPath(scenario.id)} className="group block">
+          <CardTitle className="text-lg group-hover:text-brand-700 sm:text-xl">
+            {scenario.title}
+          </CardTitle>
+        </Link>
         <CardDescription className="text-sm text-slate-700">
           <span className="font-semibold text-slate-900">Situation: </span>
           {scenario.situation}
@@ -155,12 +162,21 @@ export function ScenarioCard({ scenario }: ScenarioCardProps) {
           </ul>
         </div>
 
-        <div className="flex flex-wrap gap-1.5 border-t border-surface-border/70 pt-3">
-          {scenario.tags.map((tag) => (
-            <Badge key={tag} tone="neutral">
-              #{tag}
-            </Badge>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-surface-border/70 pt-3">
+          <div className="flex flex-wrap gap-1.5">
+            {scenario.tags.map((tag) => (
+              <Badge key={tag} tone="neutral">
+                #{tag}
+              </Badge>
+            ))}
+          </div>
+          <Link
+            to={getExampleDetailPath(scenario.id)}
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-[var(--radius-control)] bg-brand-600 px-3.5 py-1.5 text-xs font-medium text-white shadow-xs transition-colors hover:bg-brand-700"
+          >
+            <span>View full case study</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
       </CardContent>
     </Card>

@@ -3,6 +3,7 @@ export const ROUTES = {
   learn: '/learn',
   learnTopic: '/learn/:topicId',
   examples: '/examples',
+  exampleDetail: '/examples/:exampleId',
   complaints: '/examples',
   complaintGuide: '/complaint-guide',
   collections: '/collections',
@@ -13,6 +14,10 @@ export const ROUTES = {
 
 export function getLearnTopicPath(topicId: string): string {
   return `/learn/${topicId}`;
+}
+
+export function getExampleDetailPath(exampleId: string): string {
+  return `/examples/${exampleId}`;
 }
 
 export interface NavItemConfig {

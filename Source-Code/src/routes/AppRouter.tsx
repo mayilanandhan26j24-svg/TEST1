@@ -7,6 +7,7 @@ import {
   ComplaintGuidePage,
   ComplaintsPage,
   DesignSystemPage,
+  ExampleDetailPage,
   HomePage,
   LearnPage,
   LoginPage,
@@ -27,6 +28,7 @@ export function AppRouter() {
           <Route path={ROUTES.learn} element={<LearnPage />} />
           <Route path={ROUTES.learnTopic} element={<TopicDetailPage />} />
           <Route path={ROUTES.examples} element={<ComplaintsPage />} />
+          <Route path={ROUTES.exampleDetail} element={<ExampleDetailPage />} />
           <Route
             path="/complaints"
             element={<Navigate to={ROUTES.examples} replace />}
