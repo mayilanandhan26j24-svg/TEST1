@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1796f76] - 2026-12-27 22:16:51 IST
+
+- **Progression**: `60686ab` --> `cd4309e` --> `1796f76`
+- **Old Commit Hash**: `60686ab`
+- **New Commit Hash**: `1796f76`
+- **Timestamp (IST)**: `2026-12-27 22:16:51 IST`
+- **Commit Message**: `feat: build complaint tracking interface`
+
+### Progression Summary
+Added `TrackingStatus`, `TrackingComment`, `TrackedComplaint`, and `TrackingOverride` models (`src/types/tracking.ts`), `ROUTES.tracking` (`/tracking`), `trackingOverrides` storage key, and 6 realistic sample tracked complaints (`src/data/trackingData.ts`) covering Draft, Submitted, Acknowledged, In Progress, Resolved, and Closed.
+Built `TrackingProgressBar.tsx` and `TrackingCard.tsx` (`src/components/tracking/`) with status badges, timestamps, 6-stage progress indicators, next recommended action callouts, expandable comment threads with note posting, and interactive status progression.
+Built `TrackingPage.tsx` merging live `/submit` records with persisted overrides/comments, clickable status summary counts, search, and filters, linked from `SubmitComplaintPage` and footer, and verified `npm run check` and HTTP 200.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [60686ab] - 2026-12-27 22:14:05 IST
 
 - **Progression**: `1c18f8c` --> `749f57d` --> `60686ab`
