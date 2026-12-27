@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  Bookmark,
   Check,
   CheckCircle2,
   ClipboardCheck,
@@ -29,11 +30,11 @@ import {
   type AlertTone,
   type BadgeTone,
 } from '@/components/ui';
-import { ROUTES, getExampleDetailPath } from '@/config';
+import { ROUTES, STORAGE_KEYS, getExampleDetailPath } from '@/config';
 import { COMPLAINT_SCENARIO_DETAILS } from '@/data/complaintScenarioDetails';
 import { COMPLAINT_SCENARIOS } from '@/data/complaintScenarios';
 import { CATEGORY_LABELS } from '@/data/learningTopics';
-import { useDocumentTitle } from '@/hooks/useDocumentTitle';
+import { useDocumentTitle, useLocalStorage } from '@/hooks';
 import type {
   ComplaintPriority,
   ComplaintScenario,
@@ -146,6 +147,19 @@ function ExampleDetailContent({
   nextScenario,
 }: ExampleDetailContentProps) {
   const [copied, setCopied] = useState(false);
+  const [savedScenarioIds, setSavedScenarioIds] = useLocalStorage<string[]>(
+    STORAGE_KEYS.savedScenarioIds,
+    [],
+  );
+  const isSaved = savedScenarioIds.includes(scenario.id);
+
+  const toggleSave = () => {
+    setSavedScenarioIds((prev) =>
+      prev.includes(scenario.id)
+        ? prev.filter((id) => id !== scenario.id)
+        : [scenario.id, ...prev],
+    );
+  };
 
   const handleCopy = async () => {
     const text = `Subject: ${scenario.sampleMessage.subject}\n\n${scenario.sampleMessage.body}`;
@@ -170,17 +184,33 @@ function ExampleDetailContent({
 
       {/* Hero Summary */}
       <header className="space-y-4 border-b border-surface-border pb-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge tone="brand" size="md">
-            {CATEGORY_LABELS[scenario.category]}
-          </Badge>
-          <Badge tone={PRIORITY_BADGE_TONES[scenario.priority]} dot size="md">
-            {PRIORITY_LABELS[scenario.priority]} severity
-          </Badge>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-            <MapPin className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
-            {scenario.unitContext}
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone="brand" size="md">
+              {CATEGORY_LABELS[scenario.category]}
+            </Badge>
+            <Badge tone={PRIORITY_BADGE_TONES[scenario.priority]} dot size="md">
+              {PRIORITY_LABELS[scenario.priority]} severity
+            </Badge>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
+              <MapPin className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
+              {scenario.unitContext}
+            </span>
+          </div>
+
+          <Button
+            variant={isSaved ? 'secondary' : 'outline'}
+            aria-pressed={isSaved}
+            leftIcon={
+              <Bookmark
+                className={cn('h-4 w-4', isSaved && 'fill-current text-brand-700')}
+                aria-hidden="true"
+              />
+            }
+            onClick={toggleSave}
+          >
+            {isSaved ? 'Saved' : 'Save example'}
+          </Button>
         </div>
 
         <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
+  Bookmark,
   Check,
   CheckCircle2,
   Copy,
@@ -21,9 +22,11 @@ import {
   Divider,
   type BadgeTone,
 } from '@/components/ui';
-import { getExampleDetailPath } from '@/config';
+import { STORAGE_KEYS, getExampleDetailPath } from '@/config';
 import { CATEGORY_LABELS } from '@/data/learningTopics';
+import { useLocalStorage } from '@/hooks/useLocalStorage';
 import type { ComplaintPriority, ComplaintScenario } from '@/types';
+import { cn } from '@/utils/cn';
 
 const PRIORITY_TONES: Record<ComplaintPriority, BadgeTone> = {
   low: 'neutral',
@@ -45,6 +48,19 @@ export interface ScenarioCardProps {
 
 export function ScenarioCard({ scenario }: ScenarioCardProps) {
   const [copied, setCopied] = useState(false);
+  const [savedScenarioIds, setSavedScenarioIds] = useLocalStorage<string[]>(
+    STORAGE_KEYS.savedScenarioIds,
+    [],
+  );
+  const isSaved = savedScenarioIds.includes(scenario.id);
+
+  const toggleSave = () => {
+    setSavedScenarioIds((prev) =>
+      prev.includes(scenario.id)
+        ? prev.filter((id) => id !== scenario.id)
+        : [scenario.id, ...prev],
+    );
+  };
 
   const handleCopy = async () => {
     const text = `Subject: ${scenario.sampleMessage.subject}\n\n${scenario.sampleMessage.body}`;
@@ -69,10 +85,29 @@ export function ScenarioCard({ scenario }: ScenarioCardProps) {
               {PRIORITY_LABELS[scenario.priority]} priority
             </Badge>
           </div>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
-            <MapPin className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
-            {scenario.unitContext}
-          </span>
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600">
+              <MapPin className="h-3.5 w-3.5 text-brand-700" aria-hidden="true" />
+              {scenario.unitContext}
+            </span>
+            <button
+              type="button"
+              aria-label={isSaved ? `Remove ${scenario.title} from saved` : `Save ${scenario.title}`}
+              aria-pressed={isSaved}
+              onClick={toggleSave}
+              className={cn(
+                'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors',
+                isSaved
+                  ? 'border-brand-200 bg-brand-50 text-brand-700'
+                  : 'border-surface-border bg-white text-slate-500 hover:border-brand-300 hover:text-brand-700',
+              )}
+            >
+              <Bookmark
+                className={cn('h-4 w-4', isSaved && 'fill-current')}
+                aria-hidden="true"
+              />
+            </button>
+          </div>
         </div>
 
         <Link to={getExampleDetailPath(scenario.id)} className="group block">
