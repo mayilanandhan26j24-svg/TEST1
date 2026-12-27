@@ -5,6 +5,7 @@ export { ComplaintsPage } from './ComplaintsPage';
 export { ExampleDetailPage } from './ExampleDetailPage';
 export { ComplaintGuidePage } from './ComplaintGuidePage';
 export { SubmitComplaintPage } from './SubmitComplaintPage';
+export { TrackingPage } from './TrackingPage';
 export { CollectionsPage } from './CollectionsPage';
 export { AboutPage } from './AboutPage';
 export { DesignSystemPage } from './DesignSystemPage';

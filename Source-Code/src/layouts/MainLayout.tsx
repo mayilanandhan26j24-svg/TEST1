@@ -98,6 +98,14 @@ export function MainLayout() {
                 </li>
                 <li>
                   <Link
+                    to={ROUTES.tracking}
+                    className="transition-colors hover:text-brand-700 hover:underline"
+                  >
+                    Track Complaints
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     to={ROUTES.login}
                     className="transition-colors hover:text-brand-700 hover:underline"
                   >

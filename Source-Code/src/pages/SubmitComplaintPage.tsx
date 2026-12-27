@@ -470,10 +470,10 @@ export function SubmitComplaintPage() {
             </Button>
             <div className="flex flex-wrap gap-2">
               <Link
-                to={ROUTES.examples}
+                to={ROUTES.tracking}
                 className="inline-flex min-h-10 items-center justify-center rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-4 py-2 text-sm font-medium text-slate-800 hover:bg-surface-subtle"
               >
-                Browse Examples
+                Track Status
               </Link>
               <Link
                 to={ROUTES.home}

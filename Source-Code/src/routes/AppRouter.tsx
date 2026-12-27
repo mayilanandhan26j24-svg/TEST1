@@ -14,6 +14,7 @@ import {
   NotFoundPage,
   SubmitComplaintPage,
   TopicDetailPage,
+  TrackingPage,
 } from '@/pages';
 
 /**
@@ -36,6 +37,7 @@ export function AppRouter() {
           />
           <Route path={ROUTES.complaintGuide} element={<ComplaintGuidePage />} />
           <Route path={ROUTES.submit} element={<SubmitComplaintPage />} />
+          <Route path={ROUTES.tracking} element={<TrackingPage />} />
           <Route path={ROUTES.collections} element={<CollectionsPage />} />
           <Route path={ROUTES.about} element={<AboutPage />} />
           <Route path={ROUTES.designSystem} element={<DesignSystemPage />} />

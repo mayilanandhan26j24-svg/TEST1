@@ -61,3 +61,10 @@ export type {
   AttachmentMeta,
   SubmittedComplaint,
 } from './submission';
+
+export type {
+  TrackingStatus,
+  TrackingComment,
+  TrackedComplaint,
+  TrackingOverride,
+} from './tracking';
