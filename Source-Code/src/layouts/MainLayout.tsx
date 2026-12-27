@@ -90,6 +90,14 @@ export function MainLayout() {
               <ul className="mt-3 space-y-2 text-sm text-slate-600">
                 <li>
                   <Link
+                    to={ROUTES.submit}
+                    className="font-medium text-brand-700 transition-colors hover:underline"
+                  >
+                    Submit a Complaint
+                  </Link>
+                </li>
+                <li>
+                  <Link
                     to={ROUTES.login}
                     className="transition-colors hover:text-brand-700 hover:underline"
                   >

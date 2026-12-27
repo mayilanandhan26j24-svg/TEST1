@@ -56,3 +56,8 @@ export type {
   InvolvedParty,
   ComplaintScenarioDetail,
 } from './scenario';
+
+export type {
+  AttachmentMeta,
+  SubmittedComplaint,
+} from './submission';

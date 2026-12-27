@@ -6,6 +6,7 @@ export const ROUTES = {
   exampleDetail: '/examples/:exampleId',
   complaints: '/examples',
   complaintGuide: '/complaint-guide',
+  submit: '/submit',
   collections: '/collections',
   about: '/about',
   designSystem: '/design-system',

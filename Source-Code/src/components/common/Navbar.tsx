@@ -78,10 +78,10 @@ export function Navbar() {
         {/* Desktop primary CTA */}
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
           <Link
-            to={ROUTES.examples}
+            to={ROUTES.submit}
             className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-brand-700 active:bg-brand-800"
           >
-            <span>Explore Examples</span>
+            <span>Submit Complaint</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
@@ -125,11 +125,11 @@ export function Navbar() {
 
             <div className="mt-3 flex flex-col gap-2 border-t border-surface-border pt-4">
               <Link
-                to={ROUTES.examples}
+                to={ROUTES.submit}
                 onClick={closeMenu}
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] bg-brand-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition-colors hover:bg-brand-700"
               >
-                <span>Explore Examples</span>
+                <span>Submit Complaint</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link

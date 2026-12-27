@@ -6,6 +6,7 @@ export const STORAGE_KEYS = {
   recentlyViewedTopics: 'fixora.learning.recent.v1',
   savedTopicIds: 'fixora.learning.saved.v1',
   guideCompletedSteps: 'fixora.guide.steps.v1',
+  submittedComplaints: 'fixora.complaints.submitted.v1',
 } as const;
 
 export const COMPLAINT_CATEGORIES = [
