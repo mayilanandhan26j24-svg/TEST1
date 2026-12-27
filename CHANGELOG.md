@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [59a2a7b] - 2026-12-27 22:22:12 IST
+
+- **Progression**: `7f020c1` --> `1921dce` --> `59a2a7b`
+- **Old Commit Hash**: `7f020c1`
+- **New Commit Hash**: `59a2a7b`
+- **Timestamp (IST)**: `2026-12-27 22:22:12 IST`
+- **Commit Message**: `feat: persist saved items, recents, and draft complaints`
+
+### Progression Summary
+Upgraded `src/utils/storage.ts` and `src/hooks/useLocalStorage.ts` with storage availability checks and live same-tab/cross-tab sync via custom storage events so saved topics, saved examples, recents, and drafts stay consistent everywhere.
+Added `DraftComplaint`, `SavedDraftRecord`, and `RecentlyViewedExampleEntry` models plus storage keys (`recentlyViewedExamples`, `guideDraft`, `complaintDraft`, `draftComplaints`).
+Implemented auto-saving working drafts and a `Save as Draft` action in `SubmitComplaintPage.tsx` (displayed under `Draft` in `TrackingPage.tsx`), persisted `DraftComplaintBuilder.tsx` inputs, and tracked recently viewed examples in `ExampleDetailPage.tsx` + `ComplaintsPage.tsx`.
+Verified `npm run check` (0 errors, 0 ESLint warnings) and HTTP 200 across `/learn`, `/examples`, `/submit`, `/tracking`, and `/collections`.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [7f020c1] - 2026-12-27 22:18:47 IST
 
 - **Progression**: `1796f76` --> `2cc42dd` --> `7f020c1`
