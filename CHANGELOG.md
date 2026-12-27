@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6b81a9d] - 2026-12-27 22:46:50 IST
+
+- **Progression**: `c582c79` --> `5edf279` --> `6b81a9d`
+- **Old Commit Hash**: `c582c79`
+- **New Commit Hash**: `6b81a9d`
+- **Timestamp (IST)**: `2026-12-27 22:46:50 IST`
+- **Commit Message**: `chore: remove unused files and finalize production README`
+
+### Progression Summary
+Completed full production-readiness audit covering security, unused files, broken/hardcoded links, console logs, TypeScript strictness, tests, and dependency vulnerabilities (`npm audit`: 0 vulnerabilities).
+Removed the unused `src/components/learning/TopicReaderModal.tsx` component (superseded by `/learn/:topicId`) and 9 redundant `.gitkeep` files in populated folders.
+Updated `Source-Code/README.md` with complete routes, scripts, environment variables, architecture overview, demo auth security notes, and SPA deployment guidance; verified `npm run check` (0 errors, 0 warnings, 17/17 tests passed, build in 997ms).
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [c582c79] - 2026-12-27 22:44:04 IST
 
 - **Progression**: `95a080d` --> `3496b5a` --> `c582c79`
