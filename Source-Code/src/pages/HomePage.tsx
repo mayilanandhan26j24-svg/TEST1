@@ -303,10 +303,10 @@ export function HomePage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              to={ROUTES.login}
+              to={ROUTES.register}
               className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-brand-300/70 px-6 py-2.5 text-base font-medium text-white transition-colors hover:bg-brand-600"
             >
-              <span>Sign In (Coming Soon)</span>
+              <span>Create Account</span>
             </Link>
           </div>
         </div>

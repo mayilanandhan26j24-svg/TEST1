@@ -1,5 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { ProtectedRoute } from '@/components/common';
 import { ROUTES } from '@/config/routes';
+import { useAuth } from '@/hooks/useAuth';
 import { AuthLayout, MainLayout } from '@/layouts';
 import {
   AboutPage,
@@ -12,6 +14,8 @@ import {
   LearnPage,
   LoginPage,
   NotFoundPage,
+  ProfilePage,
+  RegisterPage,
   SubmitComplaintPage,
   TopicDetailPage,
   TrackingPage,
@@ -19,9 +23,11 @@ import {
 
 /**
  * Centralized application router.
- * Wrap private routes with `<ProtectedRoute>` once AuthContext is wired up.
+ * Private routes (`/submit`, `/profile`) are guarded by `ProtectedRoute`.
  */
 export function AppRouter() {
+  const { isAuthenticated, user } = useAuth();
+
   return (
     <BrowserRouter>
       <Routes>
@@ -36,9 +42,30 @@ export function AppRouter() {
             element={<Navigate to={ROUTES.examples} replace />}
           />
           <Route path={ROUTES.complaintGuide} element={<ComplaintGuidePage />} />
-          <Route path={ROUTES.submit} element={<SubmitComplaintPage />} />
+          <Route
+            path={ROUTES.submit}
+            element={
+              <ProtectedRoute
+                isAuthenticated={isAuthenticated}
+                userRole={user?.role}
+              >
+                <SubmitComplaintPage />
+              </ProtectedRoute>
+            }
+          />
           <Route path={ROUTES.tracking} element={<TrackingPage />} />
           <Route path={ROUTES.collections} element={<CollectionsPage />} />
+          <Route
+            path={ROUTES.profile}
+            element={
+              <ProtectedRoute
+                isAuthenticated={isAuthenticated}
+                userRole={user?.role}
+              >
+                <ProfilePage />
+              </ProtectedRoute>
+            }
+          />
           <Route path={ROUTES.about} element={<AboutPage />} />
           <Route path={ROUTES.designSystem} element={<DesignSystemPage />} />
           <Route path="*" element={<NotFoundPage />} />
@@ -46,6 +73,7 @@ export function AppRouter() {
 
         <Route element={<AuthLayout />}>
           <Route path={ROUTES.login} element={<LoginPage />} />
+          <Route path={ROUTES.register} element={<RegisterPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

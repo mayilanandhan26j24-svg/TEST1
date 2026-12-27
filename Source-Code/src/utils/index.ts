@@ -7,3 +7,9 @@ export {
   removeStorage,
   subscribeStorageKey,
 } from './storage';
+export {
+  evaluatePassword,
+  type PasswordRuleResult,
+  type PasswordStrength,
+  type PasswordValidationResult,
+} from './passwordValidation';

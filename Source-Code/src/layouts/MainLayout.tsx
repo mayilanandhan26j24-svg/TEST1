@@ -109,7 +109,23 @@ export function MainLayout() {
                     to={ROUTES.login}
                     className="transition-colors hover:text-brand-700 hover:underline"
                   >
-                    Sign in (Coming soon)
+                    Sign in
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to={ROUTES.register}
+                    className="transition-colors hover:text-brand-700 hover:underline"
+                  >
+                    Create account
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    to={ROUTES.profile}
+                    className="transition-colors hover:text-brand-700 hover:underline"
+                  >
+                    Profile
                   </Link>
                 </li>
                 <li>

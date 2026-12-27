@@ -1,9 +1,10 @@
 import { useEffect, useId, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { ArrowRight, LogOut, Menu, User, X } from 'lucide-react';
 import { BrandLogo } from '@/components/common/BrandLogo';
 import { Container } from '@/components/ui';
 import { PRIMARY_NAV_ITEMS, ROUTES } from '@/config';
+import { useAuth } from '@/hooks/useAuth';
 import { cn } from '@/utils/cn';
 
 function desktopLinkClasses(isActive: boolean): string {
@@ -27,6 +28,8 @@ function mobileLinkClasses(isActive: boolean): string {
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuId = useId();
+  const { isAuthenticated, user, logout } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -42,6 +45,12 @@ export function Navbar() {
   }, [mobileMenuOpen]);
 
   const closeMenu = () => setMobileMenuOpen(false);
+
+  const handleSignOut = async () => {
+    await logout();
+    closeMenu();
+    navigate(ROUTES.home, { replace: true });
+  };
 
   return (
     <header className="sticky top-0 z-40 border-b border-surface-border bg-white/95 backdrop-blur">
@@ -75,8 +84,34 @@ export function Navbar() {
           ))}
         </nav>
 
-        {/* Desktop primary CTA */}
+        {/* Desktop Auth + Primary CTA */}
         <div className="hidden shrink-0 items-center gap-2 lg:flex">
+          {isAuthenticated && user ? (
+            <>
+              <Link
+                to={ROUTES.profile}
+                className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-3 py-2 text-sm font-medium text-slate-800 transition-colors hover:border-brand-600 hover:text-brand-800"
+              >
+                <User className="h-4 w-4 text-brand-700" aria-hidden="true" />
+                <span className="max-w-[110px] truncate">{user.name.split(' ')[0]}</span>
+              </Link>
+              <button
+                type="button"
+                aria-label="Sign out"
+                onClick={handleSignOut}
+                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-[var(--radius-control)] text-slate-600 transition-colors hover:bg-surface-subtle hover:text-slate-900"
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </>
+          ) : (
+            <Link
+              to={ROUTES.login}
+              className="inline-flex min-h-10 items-center whitespace-nowrap rounded-[var(--radius-control)] px-3 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-surface-subtle hover:text-slate-900"
+            >
+              Sign in
+            </Link>
+          )}
           <Link
             to={ROUTES.submit}
             className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius-control)] bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-xs transition-colors hover:bg-brand-700 active:bg-brand-800"
@@ -132,13 +167,34 @@ export function Navbar() {
                 <span>Submit Complaint</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
-              <Link
-                to={ROUTES.login}
-                onClick={closeMenu}
-                className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:bg-surface-subtle"
-              >
-                Sign in (Coming soon)
-              </Link>
+              {isAuthenticated && user ? (
+                <>
+                  <Link
+                    to={ROUTES.profile}
+                    onClick={closeMenu}
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:bg-surface-subtle"
+                  >
+                    <User className="h-4 w-4 text-brand-700" aria-hidden="true" />
+                    <span>Profile ({user.name})</span>
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleSignOut}
+                    className="inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius-control)] text-sm font-medium text-red-700 transition-colors hover:bg-red-50"
+                  >
+                    <LogOut className="h-4 w-4" aria-hidden="true" />
+                    <span>Sign out</span>
+                  </button>
+                </>
+              ) : (
+                <Link
+                  to={ROUTES.login}
+                  onClick={closeMenu}
+                  className="inline-flex min-h-11 items-center justify-center rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:bg-surface-subtle"
+                >
+                  Sign in / Create account
+                </Link>
+              )}
             </div>
           </Container>
         </nav>

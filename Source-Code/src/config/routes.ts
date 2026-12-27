@@ -12,6 +12,8 @@ export const ROUTES = {
   about: '/about',
   designSystem: '/design-system',
   login: '/login',
+  register: '/register',
+  profile: '/profile',
 } as const;
 
 export function getLearnTopicPath(topicId: string): string {
