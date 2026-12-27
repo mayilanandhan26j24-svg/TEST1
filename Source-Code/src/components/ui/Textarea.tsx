@@ -37,11 +37,12 @@ export function Textarea({
         id={textareaId}
         rows={rows}
         required={required}
+        aria-required={required || undefined}
         aria-invalid={Boolean(error)}
         aria-describedby={error || helperText ? descriptionId : undefined}
         className={cn(
-          'block w-full resize-y rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 transition-colors focus:border-brand-600 focus:outline-none disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-slate-500',
-          error && 'border-red-600 focus:border-red-700',
+          'block w-full resize-y rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-3.5 py-2.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-500 transition-colors focus:border-brand-700 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-700 disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-slate-600',
+          error && 'border-red-700 focus:border-red-700 focus-visible:outline-red-700',
           className,
         )}
         {...props}

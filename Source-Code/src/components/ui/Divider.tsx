@@ -13,7 +13,7 @@ export function Divider({ label, className }: DividerProps) {
   return (
     <div className={cn('flex items-center gap-3', className)}>
       <span className="h-px flex-1 bg-surface-border" />
-      <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
+      <span className="text-xs font-medium uppercase tracking-wider text-slate-600">
         {label}
       </span>
       <span className="h-px flex-1 bg-surface-border" />

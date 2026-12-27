@@ -141,7 +141,7 @@ export function DraftComplaintBuilder() {
       </div>
 
       <div className="rounded-[var(--radius-control)] border border-surface-border bg-white p-4">
-        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
           Live Respectful Draft
         </p>
         <p className="mt-1 text-sm font-semibold text-slate-900">{draft.subject}</p>

@@ -203,7 +203,7 @@ export function CollectionsPage() {
             type="button"
             aria-label={`Remove ${entry.title} from saved collection`}
             onClick={() => handleRemove(entry)}
-            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-surface-border bg-white text-slate-500 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
+            className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-surface-border bg-white text-slate-600 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-700"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
           </button>

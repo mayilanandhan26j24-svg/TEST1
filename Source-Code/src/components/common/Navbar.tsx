@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ArrowRight, LogOut, Menu, User, X } from 'lucide-react';
 import { BrandLogo } from '@/components/common/BrandLogo';
@@ -28,6 +28,7 @@ function mobileLinkClasses(isActive: boolean): string {
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuId = useId();
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const { isAuthenticated, user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -37,6 +38,7 @@ export function Navbar() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMobileMenuOpen(false);
+        menuButtonRef.current?.focus();
       }
     };
 
@@ -123,6 +125,7 @@ export function Navbar() {
 
         {/* Mobile / tablet menu trigger */}
         <button
+          ref={menuButtonRef}
           type="button"
           aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
           aria-expanded={mobileMenuOpen}

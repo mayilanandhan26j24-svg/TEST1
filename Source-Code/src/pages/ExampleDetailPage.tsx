@@ -266,7 +266,7 @@ function ExampleDetailContent({
                     )}
                   />
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-mono text-xs font-medium tabular-nums text-slate-500">
+                    <span className="font-mono text-xs font-medium tabular-nums text-slate-600">
                       {event.time}
                     </span>
                     <Badge tone={TIMELINE_BADGE_TONES[event.status]}>
@@ -409,6 +409,9 @@ function ExampleDetailContent({
             >
               {copied ? 'Copied!' : 'Copy message'}
             </Button>
+            <span role="status" aria-live="polite" className="sr-only">
+              {copied ? 'Sample complaint message copied to clipboard.' : ''}
+            </span>
           </div>
         </CardHeader>
         <CardContent>

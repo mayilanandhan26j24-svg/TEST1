@@ -230,11 +230,14 @@ export function StepByStepGuide() {
               </h3>
               <div className="overflow-x-auto rounded-[var(--radius-control)] border border-surface-border">
                 <table className="w-full min-w-[520px] border-collapse text-left text-sm">
-                  <thead className="bg-surface-subtle text-xs uppercase tracking-wider text-slate-600">
+                  <caption className="sr-only">
+                    Who to contact first by apartment issue type and typical response window
+                  </caption>
+                  <thead className="bg-surface-subtle text-xs uppercase tracking-wider text-slate-700">
                     <tr>
-                      <th className="px-4 py-3 font-semibold">Issue Type</th>
-                      <th className="px-4 py-3 font-semibold">First Contact</th>
-                      <th className="px-4 py-3 font-semibold">Typical Window</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Issue Type</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">First Contact</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Typical Window</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-surface-border bg-white">

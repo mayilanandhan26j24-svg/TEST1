@@ -273,7 +273,7 @@ export function HomePage() {
                     <CardDescription>{topic.summary}</CardDescription>
                   </CardHeader>
                   <CardContent className="pt-0">
-                    <p className="border-t border-surface-border/70 pt-3 text-xs text-slate-500">
+                    <p className="border-t border-surface-border/70 pt-3 text-xs text-slate-600">
                       {topic.exampleHint}
                     </p>
                   </CardContent>

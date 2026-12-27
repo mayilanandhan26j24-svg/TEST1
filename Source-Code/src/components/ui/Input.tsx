@@ -38,7 +38,7 @@ export function Input({
         {leftIcon && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500"
+            className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-600"
           >
             {leftIcon}
           </span>
@@ -46,12 +46,13 @@ export function Input({
         <input
           id={inputId}
           required={required}
+          aria-required={required || undefined}
           aria-invalid={Boolean(error)}
           aria-describedby={error || helperText ? descriptionId : undefined}
           className={cn(
-            'block min-h-10 w-full rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-brand-600 focus:outline-none disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-slate-500',
+            'block min-h-10 w-full rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-500 transition-colors focus:border-brand-700 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-700 disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-slate-600',
             Boolean(leftIcon) && 'pl-10',
-            error && 'border-red-600 focus:border-red-700',
+            error && 'border-red-700 focus:border-red-700 focus-visible:outline-red-700',
             className,
           )}
           {...props}

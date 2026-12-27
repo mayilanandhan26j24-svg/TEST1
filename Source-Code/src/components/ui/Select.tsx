@@ -47,11 +47,12 @@ export function Select({
         <select
           id={selectId}
           required={required}
+          aria-required={required || undefined}
           aria-invalid={Boolean(error)}
           aria-describedby={error || helperText ? descriptionId : undefined}
           className={cn(
-            'block min-h-10 w-full appearance-none rounded-[var(--radius-control)] border border-surface-border-strong bg-white py-2 pl-3.5 pr-10 text-sm text-slate-900 transition-colors focus:border-brand-600 focus:outline-none disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-slate-500',
-            error && 'border-red-600 focus:border-red-700',
+            'block min-h-10 w-full appearance-none rounded-[var(--radius-control)] border border-surface-border-strong bg-white py-2 pl-3.5 pr-10 text-sm text-slate-900 transition-colors focus:border-brand-700 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-700 disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-slate-600',
+            error && 'border-red-700 focus:border-red-700 focus-visible:outline-red-700',
             className,
           )}
           {...props}
@@ -65,7 +66,7 @@ export function Select({
         </select>
         <ChevronDown
           aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-slate-500"
+          className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-slate-600"
         />
       </div>
       {(error || helperText) && (

@@ -73,7 +73,7 @@ export function TrackingProgressBar({ status }: TrackingProgressBarProps) {
                     ? 'font-semibold text-brand-800'
                     : isCompleted
                       ? 'font-medium text-slate-800'
-                      : 'text-slate-500',
+                      : 'text-slate-600',
                 )}
               >
                 {TRACKING_STATUS_META[stage].label}

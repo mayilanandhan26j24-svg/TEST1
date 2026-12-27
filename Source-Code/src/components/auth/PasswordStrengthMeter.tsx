@@ -60,7 +60,7 @@ export function PasswordStrengthMeter({
             {rule.passed ? (
               <Check className="h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
             ) : (
-              <Circle className="h-3 w-3 shrink-0 text-slate-400" aria-hidden="true" />
+              <Circle className="h-3 w-3 shrink-0 text-slate-600" aria-hidden="true" />
             )}
             <span>{rule.label}</span>
           </li>

@@ -99,7 +99,7 @@ export function ScenarioCard({ scenario }: ScenarioCardProps) {
                 'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors',
                 isSaved
                   ? 'border-brand-200 bg-brand-50 text-brand-700'
-                  : 'border-surface-border bg-white text-slate-500 hover:border-brand-300 hover:text-brand-700',
+                  : 'border-surface-border bg-white text-slate-600 hover:border-brand-300 hover:text-brand-700',
               )}
             >
               <Bookmark
@@ -213,6 +213,9 @@ export function ScenarioCard({ scenario }: ScenarioCardProps) {
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
+        <span role="status" aria-live="polite" className="sr-only">
+          {copied ? `Sample message for ${scenario.title} copied to clipboard.` : ''}
+        </span>
       </CardContent>
     </Card>
   );

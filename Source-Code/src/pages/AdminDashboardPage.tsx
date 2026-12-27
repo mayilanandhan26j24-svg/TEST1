@@ -381,6 +381,22 @@ export function AdminDashboardPage() {
       <div
         role="tablist"
         aria-label="Admin dashboard sections"
+        onKeyDown={(event) => {
+          const idx = tabs.findIndex((t) => t.id === activeTab);
+          if (event.key === 'ArrowRight') {
+            event.preventDefault();
+            setActiveTab(tabs[(idx + 1) % tabs.length].id);
+          } else if (event.key === 'ArrowLeft') {
+            event.preventDefault();
+            setActiveTab(tabs[(idx - 1 + tabs.length) % tabs.length].id);
+          } else if (event.key === 'Home') {
+            event.preventDefault();
+            setActiveTab(tabs[0].id);
+          } else if (event.key === 'End') {
+            event.preventDefault();
+            setActiveTab(tabs[tabs.length - 1].id);
+          }
+        }}
         className="flex flex-wrap gap-2 rounded-[var(--radius-card)] border border-surface-border bg-white p-1.5 shadow-[var(--shadow-card)]"
       >
         {tabs.map((tab) => {
@@ -389,9 +405,12 @@ export function AdminDashboardPage() {
           return (
             <button
               key={tab.id}
+              id={`admin-tab-${tab.id}`}
               type="button"
               role="tab"
               aria-selected={active}
+              aria-controls={`admin-panel-${tab.id}`}
+              tabIndex={active ? 0 : -1}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
                 'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] px-4 py-2 text-sm font-medium transition-colors',
@@ -409,14 +428,19 @@ export function AdminDashboardPage() {
 
       {/* TAB 1: OVERVIEW */}
       {activeTab === 'overview' && (
-        <div className="space-y-6">
+        <div
+          id="admin-panel-overview"
+          role="tabpanel"
+          aria-labelledby="admin-tab-overview"
+          className="space-y-6"
+        >
           {/* KPI Row */}
           <section
             aria-label="Complaint statistics"
             className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
           >
             <Card className="p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-slate-600">
                 Total Complaints
               </p>
               <p className="mt-2 text-3xl font-semibold tabular-nums text-slate-900">
@@ -427,7 +451,7 @@ export function AdminDashboardPage() {
               </p>
             </Card>
             <Card className="p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-slate-600">
                 Active / Open
               </p>
               <p className="mt-2 text-3xl font-semibold tabular-nums text-brand-700">
@@ -438,7 +462,7 @@ export function AdminDashboardPage() {
               </p>
             </Card>
             <Card className="p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-slate-600">
                 Urgent &amp; High Active
               </p>
               <p className="mt-2 text-3xl font-semibold tabular-nums text-red-700">
@@ -449,7 +473,7 @@ export function AdminDashboardPage() {
               </p>
             </Card>
             <Card className="p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-slate-600">
                 Resolution Rate
               </p>
               <p className="mt-2 text-3xl font-semibold tabular-nums text-emerald-700">
@@ -608,13 +632,14 @@ export function AdminDashboardPage() {
             <CardContent className="p-0">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-                  <thead className="border-y border-surface-border bg-surface-canvas text-xs uppercase tracking-wider text-slate-600">
+                  <caption className="sr-only">Recent apartment complaint submissions</caption>
+                  <thead className="border-y border-surface-border bg-surface-canvas text-xs uppercase tracking-wider text-slate-700">
                     <tr>
-                      <th className="px-6 py-3 font-semibold">Ticket</th>
-                      <th className="px-4 py-3 font-semibold">Category</th>
-                      <th className="px-4 py-3 font-semibold">Urgency</th>
-                      <th className="px-4 py-3 font-semibold">Status</th>
-                      <th className="px-6 py-3 font-semibold">Updated</th>
+                      <th scope="col" className="px-6 py-3 font-semibold">Ticket</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Category</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Urgency</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Status</th>
+                      <th scope="col" className="px-6 py-3 font-semibold">Updated</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-surface-border">
@@ -656,7 +681,12 @@ export function AdminDashboardPage() {
 
       {/* TAB 2: COMPLAINT STATUS MANAGEMENT */}
       {activeTab === 'complaints' && (
-        <div className="space-y-5">
+        <div
+          id="admin-panel-complaints"
+          role="tabpanel"
+          aria-labelledby="admin-tab-complaints"
+          className="space-y-5"
+        >
           <Card className="p-4 sm:p-5">
             <div className="grid gap-4 sm:grid-cols-12">
               <div className="sm:col-span-8">
@@ -705,13 +735,14 @@ export function AdminDashboardPage() {
             <Card className="overflow-hidden">
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[760px] border-collapse text-left text-sm">
-                  <thead className="border-b border-surface-border bg-surface-canvas text-xs uppercase tracking-wider text-slate-600">
+                  <caption className="sr-only">Complaint status management table</caption>
+                  <thead className="border-b border-surface-border bg-surface-canvas text-xs uppercase tracking-wider text-slate-700">
                     <tr>
-                      <th className="px-6 py-3 font-semibold">Complaint</th>
-                      <th className="px-4 py-3 font-semibold">Location</th>
-                      <th className="px-4 py-3 font-semibold">Urgency</th>
-                      <th className="px-4 py-3 font-semibold">Current Status</th>
-                      <th className="px-6 py-3 font-semibold">Update Status</th>
+                      <th scope="col" className="px-6 py-3 font-semibold">Complaint</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Location</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Urgency</th>
+                      <th scope="col" className="px-4 py-3 font-semibold">Current Status</th>
+                      <th scope="col" className="px-6 py-3 font-semibold">Update Status</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-surface-border">
@@ -729,7 +760,7 @@ export function AdminDashboardPage() {
                           <p className="mt-0.5 max-w-xs font-medium text-slate-900">
                             {item.title}
                           </p>
-                          <p className="text-xs text-slate-500">
+                          <p className="text-xs text-slate-600">
                             {CATEGORY_LABELS[item.category]}
                           </p>
                         </td>
@@ -773,7 +804,12 @@ export function AdminDashboardPage() {
 
       {/* TAB 3: CONTENT MANAGEMENT */}
       {activeTab === 'content' && (
-        <div className="space-y-5">
+        <div
+          id="admin-panel-content"
+          role="tabpanel"
+          aria-labelledby="admin-tab-content"
+          className="space-y-5"
+        >
           <Card className="p-4 sm:p-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
               <div className="flex-1">
@@ -820,14 +856,15 @@ export function AdminDashboardPage() {
           <Card className="overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[740px] border-collapse text-left text-sm">
-                <thead className="border-b border-surface-border bg-surface-canvas text-xs uppercase tracking-wider text-slate-600">
+                <caption className="sr-only">Learning content and complaint examples management</caption>
+                <thead className="border-b border-surface-border bg-surface-canvas text-xs uppercase tracking-wider text-slate-700">
                   <tr>
-                    <th className="px-6 py-3 font-semibold">Title</th>
-                    <th className="px-4 py-3 font-semibold">Type</th>
-                    <th className="px-4 py-3 font-semibold">Category</th>
-                    <th className="px-4 py-3 font-semibold">Engagement (mock)</th>
-                    <th className="px-4 py-3 font-semibold">Status</th>
-                    <th className="px-6 py-3 font-semibold">Action</th>
+                    <th scope="col" className="px-6 py-3 font-semibold">Title</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">Type</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">Category</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">Engagement (mock)</th>
+                    <th scope="col" className="px-4 py-3 font-semibold">Status</th>
+                    <th scope="col" className="px-6 py-3 font-semibold">Action</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-surface-border">
@@ -894,10 +931,15 @@ export function AdminDashboardPage() {
 
       {/* TAB 4: USER ACTIVITY */}
       {activeTab === 'activity' && (
-        <div className="space-y-6">
+        <div
+          id="admin-panel-activity"
+          role="tabpanel"
+          aria-labelledby="admin-tab-activity"
+          className="space-y-6"
+        >
           <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             <Card className="p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-slate-600">
                 Active Residents (7d)
               </p>
               <p className="mt-2 text-3xl font-semibold tabular-nums text-slate-900">
@@ -906,7 +948,7 @@ export function AdminDashboardPage() {
               <p className="mt-1 text-xs text-slate-600">Mock + local accounts</p>
             </Card>
             <Card className="p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-slate-600">
                 New Sign-Ups (7d)
               </p>
               <p className="mt-2 text-3xl font-semibold tabular-nums text-brand-700">
@@ -915,7 +957,7 @@ export function AdminDashboardPage() {
               <p className="mt-1 text-xs text-slate-600">Including local demo sign-ups</p>
             </Card>
             <Card className="p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-slate-600">
                 Avg First Response
               </p>
               <p className="mt-2 text-3xl font-semibold tabular-nums text-slate-900">
@@ -924,7 +966,7 @@ export function AdminDashboardPage() {
               <p className="mt-1 text-xs text-slate-600">Illustrative community SLA</p>
             </Card>
             <Card className="p-5">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+              <p className="text-xs font-medium uppercase tracking-wider text-slate-600">
                 Accounts Listed
               </p>
               <p className="mt-2 text-3xl font-semibold tabular-nums text-slate-900">
@@ -955,7 +997,7 @@ export function AdminDashboardPage() {
                     <p className="mt-1 text-xs text-slate-700">
                       {event.action}: <strong>{event.target}</strong>
                     </p>
-                    <p className="mt-1 font-mono text-[11px] text-slate-500">
+                    <p className="mt-1 font-mono text-[11px] text-slate-600">
                       {formatDate(event.timestamp)} · {formatRelativeTime(event.timestamp)}
                     </p>
                   </div>
@@ -973,12 +1015,13 @@ export function AdminDashboardPage() {
               <CardContent className="p-0">
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[540px] border-collapse text-left text-sm">
-                    <thead className="border-y border-surface-border bg-surface-canvas text-xs uppercase tracking-wider text-slate-600">
+                    <caption className="sr-only">Resident and staff account activity summary</caption>
+                    <thead className="border-y border-surface-border bg-surface-canvas text-xs uppercase tracking-wider text-slate-700">
                       <tr>
-                        <th className="px-6 py-3 font-semibold">Member</th>
-                        <th className="px-4 py-3 font-semibold">Unit</th>
-                        <th className="px-4 py-3 font-semibold">Role</th>
-                        <th className="px-4 py-3 font-semibold">Activity</th>
+                        <th scope="col" className="px-6 py-3 font-semibold">Member</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Unit</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Role</th>
+                        <th scope="col" className="px-4 py-3 font-semibold">Activity</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-surface-border">
@@ -986,7 +1029,7 @@ export function AdminDashboardPage() {
                         <tr key={member.id}>
                           <td className="px-6 py-3">
                             <p className="font-medium text-slate-900">{member.name}</p>
-                            <p className="text-xs text-slate-500">{member.email}</p>
+                            <p className="text-xs text-slate-600">{member.email}</p>
                           </td>
                           <td className="px-4 py-3 text-xs text-slate-600">
                             {member.unit}

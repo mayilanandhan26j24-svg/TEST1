@@ -99,7 +99,7 @@ export function TrackingCard({
 
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600">
             <span className="inline-flex items-center gap-1">
-              <Clock className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+              <Clock className="h-3.5 w-3.5 text-slate-600" aria-hidden="true" />
               Updated {formatRelativeTime(complaint.updatedAt)}
             </span>
           </div>
@@ -204,11 +204,11 @@ export function TrackingCard({
                     <div className="mb-1 flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="font-semibold text-slate-900">
                         {comment.author}{' '}
-                        <span className="font-normal text-slate-500">
+                        <span className="font-normal text-slate-600">
                           ({comment.role})
                         </span>
                       </span>
-                      <span className="font-mono tabular-nums text-[11px] text-slate-500">
+                      <span className="font-mono tabular-nums text-[11px] text-slate-600">
                         {formatDate(comment.createdAt)} ·{' '}
                         {formatRelativeTime(comment.createdAt)}
                       </span>
@@ -228,7 +228,7 @@ export function TrackingCard({
                 placeholder="Add a calm update or note..."
                 value={draftComment}
                 onChange={(event) => setDraftComment(event.target.value)}
-                className="min-h-10 flex-1 rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:outline-none"
+                className="min-h-10 flex-1 rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:border-brand-700 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-700"
               />
               <Button
                 type="submit"

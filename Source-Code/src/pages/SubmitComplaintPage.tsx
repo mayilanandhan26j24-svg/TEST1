@@ -447,7 +447,7 @@ export function SubmitComplaintPage() {
 
             <dl className="grid gap-4 text-sm sm:grid-cols-2">
               <div className="sm:col-span-2">
-                <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                <dt className="text-xs font-medium uppercase tracking-wider text-slate-600">
                   Complaint Title
                 </dt>
                 <dd className="mt-1 font-semibold text-slate-900">
@@ -455,7 +455,7 @@ export function SubmitComplaintPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                <dt className="text-xs font-medium uppercase tracking-wider text-slate-600">
                   Category
                 </dt>
                 <dd className="mt-1">
@@ -463,7 +463,7 @@ export function SubmitComplaintPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                <dt className="text-xs font-medium uppercase tracking-wider text-slate-600">
                   Urgency
                 </dt>
                 <dd className="mt-1">
@@ -473,13 +473,13 @@ export function SubmitComplaintPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                <dt className="text-xs font-medium uppercase tracking-wider text-slate-600">
                   Location
                 </dt>
                 <dd className="mt-1 text-slate-800">{submittedRecord.location}</dd>
               </div>
               <div>
-                <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                <dt className="text-xs font-medium uppercase tracking-wider text-slate-600">
                   Date Observed
                 </dt>
                 <dd className="mt-1 text-slate-800">
@@ -487,7 +487,7 @@ export function SubmitComplaintPage() {
                 </dd>
               </div>
               <div className="sm:col-span-2">
-                <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                <dt className="text-xs font-medium uppercase tracking-wider text-slate-600">
                   Description
                 </dt>
                 <dd className="mt-1 whitespace-pre-line leading-relaxed text-slate-700">
@@ -496,7 +496,7 @@ export function SubmitComplaintPage() {
               </div>
               {submittedRecord.preferredResolution && (
                 <div className="sm:col-span-2">
-                  <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                  <dt className="text-xs font-medium uppercase tracking-wider text-slate-600">
                     Preferred Resolution
                   </dt>
                   <dd className="mt-1 text-slate-700">
@@ -505,7 +505,7 @@ export function SubmitComplaintPage() {
                 </div>
               )}
               <div>
-                <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                <dt className="text-xs font-medium uppercase tracking-wider text-slate-600">
                   Contact
                 </dt>
                 <dd className="mt-1 text-slate-800">
@@ -518,7 +518,7 @@ export function SubmitComplaintPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                <dt className="text-xs font-medium uppercase tracking-wider text-slate-600">
                   Attachments
                 </dt>
                 <dd className="mt-1 text-slate-700">
@@ -675,13 +675,17 @@ export function SubmitComplaintPage() {
                   error={errors.description}
                   required
                 />
-                <p className="text-right font-mono text-[11px] tabular-nums text-slate-500">
+                <p className="text-right font-mono text-[11px] tabular-nums text-slate-600">
                   {values.description.trim().length} / 1500 characters
                 </p>
               </div>
 
               {/* Urgency Radio Cards */}
-              <fieldset className="space-y-2">
+              <fieldset
+                aria-invalid={Boolean(errors.urgency)}
+                aria-describedby={errors.urgency ? 'urgency-error' : undefined}
+                className="space-y-2"
+              >
                 <legend className="text-sm font-medium text-slate-800">
                   Urgency Level{' '}
                   <span aria-hidden="true" className="text-red-700">
@@ -722,7 +726,7 @@ export function SubmitComplaintPage() {
                   })}
                 </div>
                 {errors.urgency && (
-                  <p role="alert" className="text-xs text-red-700">
+                  <p id="urgency-error" role="alert" className="text-xs text-red-700">
                     {errors.urgency}
                   </p>
                 )}
@@ -744,7 +748,7 @@ export function SubmitComplaintPage() {
                   htmlFor="complaint-attachments"
                   className="block text-sm font-medium text-slate-800"
                 >
-                  Attachments <span className="font-normal text-slate-500">(optional)</span>
+                  Attachments <span className="font-normal text-slate-600">(optional)</span>
                 </label>
                 <div className="flex flex-col items-start justify-between gap-3 rounded-[var(--radius-control)] border border-dashed border-surface-border-strong bg-surface-canvas p-4 sm:flex-row sm:items-center">
                   <div className="flex items-start gap-3">
@@ -802,7 +806,7 @@ export function SubmitComplaintPage() {
                           <span className="truncate font-medium text-slate-800">
                             {file.name}
                           </span>
-                          <span className="shrink-0 tabular-nums text-slate-500">
+                          <span className="shrink-0 tabular-nums text-slate-600">
                             ({formatFileSize(file.sizeBytes)})
                           </span>
                         </div>
@@ -810,7 +814,7 @@ export function SubmitComplaintPage() {
                           type="button"
                           aria-label={`Remove ${file.name}`}
                           onClick={() => removeAttachment(index)}
-                          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded text-slate-500 hover:bg-red-50 hover:text-red-700"
+                          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded text-slate-600 hover:bg-red-50 hover:text-red-700"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>
@@ -878,6 +882,10 @@ export function SubmitComplaintPage() {
 
               <div className="space-y-1.5">
                 <Checkbox
+                  aria-invalid={Boolean(errors.confirmedAccurate)}
+                  aria-describedby={
+                    errors.confirmedAccurate ? 'confirm-accurate-error' : undefined
+                  }
                   checked={values.confirmedAccurate}
                   onChange={(event) =>
                     updateField('confirmedAccurate', event.target.checked)
@@ -886,7 +894,7 @@ export function SubmitComplaintPage() {
                   description="In this demo, submissions are stored locally in your browser only."
                 />
                 {errors.confirmedAccurate && (
-                  <p role="alert" className="text-xs text-red-700">
+                  <p id="confirm-accurate-error" role="alert" className="text-xs text-red-700">
                     {errors.confirmedAccurate}
                   </p>
                 )}

@@ -54,7 +54,7 @@ export function TopicCard({
               'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors',
               isSaved
                 ? 'border-brand-200 bg-brand-50 text-brand-700'
-                : 'border-surface-border bg-white text-slate-500 hover:border-brand-300 hover:text-brand-700',
+                : 'border-surface-border bg-white text-slate-600 hover:border-brand-300 hover:text-brand-700',
             )}
           >
             <Bookmark
@@ -75,7 +75,7 @@ export function TopicCard({
       <CardFooter className="justify-between gap-3">
         <div className="flex items-center gap-3 text-xs text-slate-600">
           <span className="inline-flex items-center gap-1 tabular-nums">
-            <Clock className="h-3.5 w-3.5 text-slate-500" aria-hidden="true" />
+            <Clock className="h-3.5 w-3.5 text-slate-600" aria-hidden="true" />
             {topic.readingTimeMinutes} min read
           </span>
           {isCompleted && (

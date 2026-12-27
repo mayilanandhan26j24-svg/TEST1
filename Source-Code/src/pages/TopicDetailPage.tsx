@@ -331,11 +331,14 @@ function TopicDetailContent({ topic, detail }: TopicDetailContentProps) {
                 >
                   {copied ? 'Copied!' : 'Copy message'}
                 </Button>
+                <span role="status" aria-live="polite" className="sr-only">
+                  {copied ? 'Example message copied to clipboard.' : ''}
+                </span>
               </div>
             </CardHeader>
             <CardContent>
               <div className="rounded-[var(--radius-control)] border border-surface-border bg-surface-canvas p-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
                   Subject
                 </p>
                 <p className="mt-1 text-sm font-semibold text-slate-900">

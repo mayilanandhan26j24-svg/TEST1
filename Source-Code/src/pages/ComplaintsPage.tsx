@@ -143,7 +143,7 @@ export function ComplaintsPage() {
                 <span className="line-clamp-1 text-xs font-semibold text-slate-900">
                   {scenario.title}
                 </span>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-slate-600">
                   {CATEGORY_LABELS[scenario.category]} · {formatRelativeTime(viewedAt)}
                 </span>
               </Link>

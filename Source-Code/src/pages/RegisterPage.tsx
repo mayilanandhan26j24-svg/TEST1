@@ -195,7 +195,7 @@ export function RegisterPage() {
               Sign in
             </Link>
           </p>
-          <Link to={ROUTES.home} className="text-xs font-medium text-slate-500 hover:underline">
+          <Link to={ROUTES.home} className="text-xs font-medium text-slate-600 hover:underline">
             Back to home
           </Link>
         </CardFooter>

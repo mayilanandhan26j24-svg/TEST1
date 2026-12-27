@@ -334,7 +334,7 @@ export function ProfilePage() {
             <div className="flex items-center gap-2.5 rounded-lg border border-surface-border bg-surface-canvas p-3">
               <Mail className="h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
               <div className="min-w-0">
-                <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-slate-600">
                   Email
                 </p>
                 <p className="truncate font-medium text-slate-900">{user.email}</p>
@@ -343,7 +343,7 @@ export function ProfilePage() {
             <div className="flex items-center gap-2.5 rounded-lg border border-surface-border bg-surface-canvas p-3">
               <Calendar className="h-4 w-4 shrink-0 text-brand-700" aria-hidden="true" />
               <div>
-                <p className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                <p className="text-[11px] font-medium uppercase tracking-wider text-slate-600">
                   Member Since
                 </p>
                 <p className="font-medium text-slate-900">
@@ -367,7 +367,7 @@ export function ProfilePage() {
           <CardContent>
             <dl className="grid grid-cols-2 gap-3 text-sm">
               <div className="rounded-lg bg-white p-3 ring-1 ring-surface-border">
-                <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-600">
                   Unit
                 </dt>
                 <dd className="mt-0.5 font-semibold text-slate-900">
@@ -375,7 +375,7 @@ export function ProfilePage() {
                 </dd>
               </div>
               <div className="rounded-lg bg-white p-3 ring-1 ring-surface-border">
-                <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-600">
                   Block / Wing
                 </dt>
                 <dd className="mt-0.5 font-semibold text-slate-900">
@@ -383,7 +383,7 @@ export function ProfilePage() {
                 </dd>
               </div>
               <div className="rounded-lg bg-white p-3 ring-1 ring-surface-border">
-                <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-600">
                   Floor
                 </dt>
                 <dd className="mt-0.5 font-semibold text-slate-900">
@@ -391,7 +391,7 @@ export function ProfilePage() {
                 </dd>
               </div>
               <div className="rounded-lg bg-white p-3 ring-1 ring-surface-border">
-                <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-500">
+                <dt className="text-[11px] font-medium uppercase tracking-wider text-slate-600">
                   Resident Role
                 </dt>
                 <dd className="mt-0.5 font-semibold text-slate-900">
@@ -450,7 +450,7 @@ export function ProfilePage() {
               </p>
             ) : (
               <div className="space-y-2.5">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
                   Breakdown by Category
                 </p>
                 {savedCategoryStats.map(({ category, count }) => {

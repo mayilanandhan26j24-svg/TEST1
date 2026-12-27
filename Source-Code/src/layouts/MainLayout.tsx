@@ -6,9 +6,15 @@ import { PRIMARY_NAV_ITEMS, ROUTES, env } from '@/config';
 export function MainLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-surface-canvas">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[var(--radius-control)] focus:bg-brand-700 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       <Navbar />
 
-      <main className="flex-1 py-8 sm:py-10">
+      <main id="main-content" tabIndex={-1} className="flex-1 py-8 focus:outline-none sm:py-10">
         <Container>
           <Outlet />
         </Container>
@@ -144,7 +150,7 @@ export function MainLayout() {
                     Accessible UI guide
                   </Link>
                 </li>
-                <li className="text-xs leading-relaxed text-slate-500">
+                <li className="text-xs leading-relaxed text-slate-600">
                   Statistics shown on the landing page are illustrative examples for
                   learning purposes.
                 </li>
@@ -152,7 +158,7 @@ export function MainLayout() {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-surface-border pt-6 text-xs text-slate-500 sm:flex-row">
+          <div className="mt-8 flex flex-col items-center justify-between gap-2 border-t border-surface-border pt-6 text-xs text-slate-600 sm:flex-row">
             <p>
               © {new Date().getFullYear()} {env.appName}. Community apartment complaint
               application.

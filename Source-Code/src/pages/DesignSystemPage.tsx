@@ -94,7 +94,7 @@ export function DesignSystemPage() {
               <div className="p-3.5">
                 <p className="text-sm font-semibold text-slate-900">{swatch.name}</p>
                 <p className="font-mono text-xs text-slate-600">{swatch.hex}</p>
-                <p className="mt-1 text-xs text-slate-500">{swatch.role}</p>
+                <p className="mt-1 text-xs text-slate-600">{swatch.role}</p>
               </div>
             </Card>
           ))}
@@ -112,7 +112,7 @@ export function DesignSystemPage() {
           <Card>
             <CardContent className="space-y-4 p-6">
               <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-medium uppercase tracking-wider text-slate-600">
                   Page Title · 24px / Semibold
                 </p>
                 <p className="mt-1 text-2xl font-semibold tracking-tight text-slate-900">
@@ -121,7 +121,7 @@ export function DesignSystemPage() {
               </div>
               <Divider />
               <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-medium uppercase tracking-wider text-slate-600">
                   Section Heading · 18px / Semibold
                 </p>
                 <p className="mt-1 text-lg font-semibold text-slate-900">
@@ -130,7 +130,7 @@ export function DesignSystemPage() {
               </div>
               <Divider />
               <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-medium uppercase tracking-wider text-slate-600">
                   Body · 14px / Relaxed
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-slate-700">
@@ -140,7 +140,7 @@ export function DesignSystemPage() {
               </div>
               <Divider />
               <div>
-                <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
+                <p className="text-xs font-medium uppercase tracking-wider text-slate-600">
                   Caption / Reference · 12px Mono
                 </p>
                 <p className="mt-1 font-mono text-xs tabular-nums text-slate-600">
@@ -359,7 +359,7 @@ export function DesignSystemPage() {
                 <Badge tone="info" dot>
                   Open
                 </Badge>
-                <span className="font-mono text-xs text-slate-500">Default</span>
+                <span className="font-mono text-xs text-slate-600">Default</span>
               </div>
               <CardTitle>Interactive Card</CardTitle>
               <CardDescription>
@@ -367,7 +367,7 @@ export function DesignSystemPage() {
               </CardDescription>
             </CardHeader>
             <CardFooter className="justify-between">
-              <span className="text-xs text-slate-500">1 col → 2 col → 3 col</span>
+              <span className="text-xs text-slate-600">1 col → 2 col → 3 col</span>
               <Bookmark className="h-4 w-4 text-brand-700" aria-hidden="true" />
             </CardFooter>
           </Card>

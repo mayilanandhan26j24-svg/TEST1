@@ -60,12 +60,21 @@ export function ComplaintGuidePage() {
       <div
         role="tablist"
         aria-label="Complaint guide sections"
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            event.preventDefault();
+            setActiveTab((prev) => (prev === 'walkthrough' ? 'reference' : 'walkthrough'));
+          }
+        }}
         className="inline-flex flex-wrap gap-2 rounded-[var(--radius-card)] border border-surface-border bg-white p-1.5 shadow-[var(--shadow-card)]"
       >
         <button
+          id="guide-tab-walkthrough"
           type="button"
           role="tab"
           aria-selected={activeTab === 'walkthrough'}
+          aria-controls="guide-panel-walkthrough"
+          tabIndex={activeTab === 'walkthrough' ? 0 : -1}
           onClick={() => setActiveTab('walkthrough')}
           className={cn(
             'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] px-4 py-2 text-sm font-medium transition-colors',
@@ -78,9 +87,12 @@ export function ComplaintGuidePage() {
           <span>Step-by-Step Guide (6 Steps)</span>
         </button>
         <button
+          id="guide-tab-reference"
           type="button"
           role="tab"
           aria-selected={activeTab === 'reference'}
+          aria-controls="guide-panel-reference"
+          tabIndex={activeTab === 'reference' ? 0 : -1}
           onClick={() => setActiveTab('reference')}
           className={cn(
             'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] px-4 py-2 text-sm font-medium transition-colors',
@@ -95,9 +107,20 @@ export function ComplaintGuidePage() {
       </div>
 
       {activeTab === 'walkthrough' ? (
-        <StepByStepGuide />
+        <div
+          id="guide-panel-walkthrough"
+          role="tabpanel"
+          aria-labelledby="guide-tab-walkthrough"
+        >
+          <StepByStepGuide />
+        </div>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-12">
+        <div
+          id="guide-panel-reference"
+          role="tabpanel"
+          aria-labelledby="guide-tab-reference"
+          className="grid gap-6 lg:grid-cols-12"
+        >
           {/* Topic selector list */}
           <nav
             aria-label="Complaint guide topics"
