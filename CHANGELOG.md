@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7f020c1] - 2026-12-27 22:18:47 IST
+
+- **Progression**: `1796f76` --> `2cc42dd` --> `7f020c1`
+- **Old Commit Hash**: `1796f76`
+- **New Commit Hash**: `7f020c1`
+- **Timestamp (IST)**: `2026-12-27 22:18:47 IST`
+- **Commit Message**: `feat: build Saved Collection hub with grouping and search`
+
+### Progression Summary
+Added `STORAGE_KEYS.savedScenarioIds` and bookmark toggle buttons on `ScenarioCard.tsx` and `ExampleDetailPage.tsx` so users can save both complaint examples and learning topics.
+Built the full Saved Collection page (`src/pages/CollectionsPage.tsx` at `/collections`) with summary counters, debounced search, type filters (All / Learning Topics / Complaint Examples), category filter pills, category-grouped vs. flat grid toggle, per-item remove buttons, modal-confirmed clear all, and an actionable empty state linking to `/learn` and `/examples`.
+Verified `npm run check` (0 errors, 0 ESLint warnings) and confirmed `/collections` responds with HTTP 200.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [1796f76] - 2026-12-27 22:16:51 IST
 
 - **Progression**: `60686ab` --> `cd4309e` --> `1796f76`
