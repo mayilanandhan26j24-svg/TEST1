@@ -51,7 +51,7 @@ export function TopicCard({
             aria-pressed={isSaved}
             onClick={() => onToggleSave(topic.id)}
             className={cn(
-              'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors',
+              'inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors sm:h-8 sm:w-8',
               isSaved
                 ? 'border-brand-200 bg-brand-50 text-brand-700'
                 : 'border-surface-border bg-white text-slate-600 hover:border-brand-300 hover:text-brand-700',
@@ -89,7 +89,7 @@ export function TopicCard({
         <Link
           to={detailPath}
           className={cn(
-            'inline-flex min-h-8 items-center justify-center rounded-[var(--radius-control)] px-3 py-1.5 text-xs font-medium transition-colors',
+            'inline-flex min-h-9 items-center justify-center rounded-[var(--radius-control)] px-3.5 py-1.5 text-xs font-medium transition-colors sm:min-h-8 sm:px-3',
             isCompleted
               ? 'border border-surface-border-strong bg-white text-slate-800 hover:border-brand-600 hover:bg-brand-50/60 hover:text-brand-800'
               : 'bg-brand-600 text-white shadow-xs hover:bg-brand-700',

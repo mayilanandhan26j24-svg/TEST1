@@ -228,6 +228,9 @@ export function StepByStepGuide() {
                 <Users className="h-4 w-4 text-brand-700" aria-hidden="true" />
                 Who to Contact First
               </h3>
+              <p className="text-[11px] text-slate-600 sm:hidden">
+                Swipe sideways to view all columns →
+              </p>
               <div className="overflow-x-auto rounded-[var(--radius-control)] border border-surface-border">
                 <table className="w-full min-w-[520px] border-collapse text-left text-sm">
                   <caption className="sr-only">

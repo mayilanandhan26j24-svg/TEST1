@@ -228,7 +228,7 @@ export function TrackingCard({
                 placeholder="Add a calm update or note..."
                 value={draftComment}
                 onChange={(event) => setDraftComment(event.target.value)}
-                className="min-h-10 flex-1 rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-3.5 py-2 text-sm text-slate-900 placeholder:text-slate-500 focus:border-brand-700 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-700"
+                className="min-h-10 flex-1 rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-3.5 py-2 text-base text-slate-900 placeholder:text-slate-500 focus:border-brand-700 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-700 sm:text-sm"
               />
               <Button
                 type="submit"

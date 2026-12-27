@@ -45,7 +45,7 @@ export function HomePage() {
             For apartment residents &amp; association teams
           </Badge>
 
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl lg:leading-[1.12]">
+          <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl lg:leading-[1.12]">
             Clearer apartment complaints start with simple, real-world examples.
           </h1>
 

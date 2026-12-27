@@ -96,7 +96,7 @@ export function ScenarioCard({ scenario }: ScenarioCardProps) {
               aria-pressed={isSaved}
               onClick={toggleSave}
               className={cn(
-                'inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors',
+                'inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border transition-colors sm:h-8 sm:w-8',
                 isSaved
                   ? 'border-brand-200 bg-brand-50 text-brand-700'
                   : 'border-surface-border bg-white text-slate-600 hover:border-brand-300 hover:text-brand-700',

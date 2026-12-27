@@ -48,11 +48,21 @@
     scroll-behavior: smooth;
     font-family: var(--font-sans);
     color-scheme: light;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--color-surface-canvas);
+    overflow-x: clip;
     @apply text-slate-800 antialiased;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
   }
 
   h1,

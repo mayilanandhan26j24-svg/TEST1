@@ -51,7 +51,7 @@ export function Select({
           aria-invalid={Boolean(error)}
           aria-describedby={error || helperText ? descriptionId : undefined}
           className={cn(
-            'block min-h-10 w-full appearance-none rounded-[var(--radius-control)] border border-surface-border-strong bg-white py-2 pl-3.5 pr-10 text-sm text-slate-900 transition-colors focus:border-brand-700 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-700 disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-slate-600',
+            'block min-h-10 w-full appearance-none rounded-[var(--radius-control)] border border-surface-border-strong bg-white py-2 pl-3.5 pr-10 text-base text-slate-900 transition-colors focus:border-brand-700 focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-brand-700 disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-slate-600 sm:text-sm',
             error && 'border-red-700 focus:border-red-700 focus-visible:outline-red-700',
             className,
           )}

@@ -5,7 +5,7 @@ import { PRIMARY_NAV_ITEMS, ROUTES, env } from '@/config';
 
 export function MainLayout() {
   return (
-    <div className="flex min-h-screen flex-col bg-surface-canvas">
+    <div className="flex min-h-dvh flex-col bg-surface-canvas">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[var(--radius-control)] focus:bg-brand-700 focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"

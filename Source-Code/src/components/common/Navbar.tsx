@@ -146,7 +146,7 @@ export function Navbar() {
         <nav
           id={mobileMenuId}
           aria-label="Mobile navigation"
-          className="border-t border-surface-border bg-white shadow-md lg:hidden"
+          className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-surface-border bg-white shadow-md lg:hidden"
         >
           <Container className="flex flex-col gap-1 py-4">
             {PRIMARY_NAV_ITEMS.map((item) => (

@@ -465,7 +465,7 @@ function ExampleDetailContent({
         {prevScenario ? (
           <Link
             to={getExampleDetailPath(prevScenario.id)}
-            className="inline-flex items-center gap-2 rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:border-brand-600 hover:bg-brand-50/60 hover:text-brand-800"
+            className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:border-brand-600 hover:bg-brand-50/60 hover:text-brand-800 sm:max-w-[48%]"
           >
             <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="truncate">{prevScenario.title}</span>
@@ -477,7 +477,7 @@ function ExampleDetailContent({
         {nextScenario && (
           <Link
             to={getExampleDetailPath(nextScenario.id)}
-            className="inline-flex items-center justify-end gap-2 rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:border-brand-600 hover:bg-brand-50/60 hover:text-brand-800"
+            className="inline-flex min-w-0 max-w-full items-center justify-end gap-2 rounded-[var(--radius-control)] border border-surface-border-strong bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition-colors hover:border-brand-600 hover:bg-brand-50/60 hover:text-brand-800 sm:max-w-[48%]"
           >
             <span className="truncate">{nextScenario.title}</span>
             <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />

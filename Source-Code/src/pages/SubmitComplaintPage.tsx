@@ -814,7 +814,7 @@ export function SubmitComplaintPage() {
                           type="button"
                           aria-label={`Remove ${file.name}`}
                           onClick={() => removeAttachment(index)}
-                          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded text-slate-600 hover:bg-red-50 hover:text-red-700"
+                          className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded text-slate-600 hover:bg-red-50 hover:text-red-700 sm:h-7 sm:w-7"
                         >
                           <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                         </button>

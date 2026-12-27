@@ -397,7 +397,7 @@ export function AdminDashboardPage() {
             setActiveTab(tabs[tabs.length - 1].id);
           }
         }}
-        className="flex flex-wrap gap-2 rounded-[var(--radius-card)] border border-surface-border bg-white p-1.5 shadow-[var(--shadow-card)]"
+        className="flex flex-nowrap gap-2 overflow-x-auto rounded-[var(--radius-card)] border border-surface-border bg-white p-1.5 shadow-[var(--shadow-card)] sm:flex-wrap sm:overflow-visible"
       >
         {tabs.map((tab) => {
           const Icon = tab.icon;
@@ -413,7 +413,7 @@ export function AdminDashboardPage() {
               tabIndex={active ? 0 : -1}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                'inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-control)] px-4 py-2 text-sm font-medium transition-colors',
+                'inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius-control)] px-4 py-2 text-sm font-medium transition-colors',
                 active
                   ? 'bg-brand-600 text-white shadow-xs'
                   : 'text-slate-700 hover:bg-surface-subtle',
@@ -630,6 +630,9 @@ export function AdminDashboardPage() {
               </CardDescription>
             </CardHeader>
             <CardContent className="p-0">
+              <p className="px-4 pb-2 text-[11px] text-slate-600 sm:hidden">
+                Swipe sideways to view all columns →
+              </p>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                   <caption className="sr-only">Recent apartment complaint submissions</caption>
@@ -733,6 +736,9 @@ export function AdminDashboardPage() {
             />
           ) : (
             <Card className="overflow-hidden">
+              <p className="px-4 pt-3 text-[11px] text-slate-600 sm:hidden">
+                Swipe sideways to view all columns →
+              </p>
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[760px] border-collapse text-left text-sm">
                   <caption className="sr-only">Complaint status management table</caption>
@@ -854,6 +860,9 @@ export function AdminDashboardPage() {
           </Card>
 
           <Card className="overflow-hidden">
+            <p className="px-4 pt-3 text-[11px] text-slate-600 sm:hidden">
+              Swipe sideways to view all columns →
+            </p>
             <div className="overflow-x-auto">
               <table className="w-full min-w-[740px] border-collapse text-left text-sm">
                 <caption className="sr-only">Learning content and complaint examples management</caption>
@@ -1013,6 +1022,9 @@ export function AdminDashboardPage() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="p-0">
+                <p className="px-4 pb-2 text-[11px] text-slate-600 sm:hidden">
+                  Swipe sideways to view all columns →
+                </p>
                 <div className="overflow-x-auto">
                   <table className="w-full min-w-[540px] border-collapse text-left text-sm">
                     <caption className="sr-only">Resident and staff account activity summary</caption>
