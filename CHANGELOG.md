@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [60686ab] - 2026-12-27 22:14:05 IST
+
+- **Progression**: `1c18f8c` --> `749f57d` --> `60686ab`
+- **Old Commit Hash**: `1c18f8c`
+- **New Commit Hash**: `60686ab`
+- **Timestamp (IST)**: `2026-12-27 22:14:05 IST`
+- **Commit Message**: `feat: build validated complaint submission form`
+
+### Progression Summary
+Added `AttachmentMeta` and `SubmittedComplaint` types (`src/types/submission.ts`), `ROUTES.submit` (`/submit`), and the `submittedComplaints` storage key.
+Built `SubmitComplaintPage.tsx` with title, category, description (with live character counter), location, urgency radio cards, date observed, optional multi-file attachments (up to 5 JPG/PNG/WebP/PDF, 5 MB each), preferred resolution, contact details, accuracy checkbox, helpful instructions sidebar, validation summary + inline errors, and a confirmation screen with copyable reference ID.
+Updated `Navbar` primary CTAs and footer links to point to `/submit`, registered the route in `AppRouter.tsx`, and verified `npm run check` and HTTP 200.
+
+### Keylogger Report
+Keylogger log inspection was skipped for this commit (local logs were not read or committed).
+
+---
+
 ## [1c18f8c] - 2026-12-27 22:11:13 IST
 
 - **Progression**: `f2e911b` --> `9c838b8` --> `1c18f8c`
